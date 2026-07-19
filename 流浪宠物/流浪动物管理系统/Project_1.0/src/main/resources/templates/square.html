@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>广场</title>
+
+    <link th:href="@{/asserts/css/square.css}" rel="stylesheet" type="text/css" media="all" />
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/asserts/css/sidebar.css}" rel="stylesheet" type="text/css" media="all" />
+    <style>
+        .btn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .userphoto{
+            width: 130px;
+            height: 130px;
+            border-radius:50%;
+        }
+        .table-responsive{
+            position: fixed;
+            top: 100px;
+        }
+
+        .table-responsive{
+            width: 60%;
+        }
+        td{
+            height: 50px;
+            text-align: center;
+        }
+    </style>
+    <style>
+        .pageshow{
+            position: relative;
+            margin-left: 30px;
+            left: 700px;
+            bottom: 40px;
+        }
+    </style>
+    <style>
+        .deleteBtn{
+            position: relative;
+            left: 400px;
+
+        }
+    </style>
+</head>
+
+<body>
+<div id="wrapper" style="left:0">
+    <div th:replace="~{common::commonSidebar}"></div>
+    <!--引入按钮-->
+    <button th:replace="~{common::commonBtn}"></button>
+<!-- partial:index.partial.html -->
+    <div class='deck'>
+        <div class='card' th:if="${allNotice.size()>=1}">
+            <header class='cardHeader'>
+                <i class='fab fa-instagram cardHeader_type'></i>
+                <span class='cardHeader_account' th:text="${allNotice.get(0).getUser().getUsername()}" style="text-align: left"></span>
+                <span class='cardHeader_date' th:text="${#dates.format(allNotice.get(0).getReleaseDate(),'yyyy-MM-dd HH:ss:mm')}" style="text-align: left"></span>
+            </header>
+            <div class='cardBody'>
+                动物姓名：<p th:text="${allNotice.get(0).getAnimalName()}" style="display: inline"></p><br/>
+                动物性别：<p th:text="${allNotice.get(0).getSex()==0?'雌性':'雄性'}" style="display: inline"></p><br/>
+                特征描述：<p th:text="${allNotice.get(0).getDescribe()}" style="display: inline"></p><br/>
+                丢失地点：<p th:text="${allNotice.get(0).getLostPlace()}" style="display: inline"></p><br/>
+                丢失时间：<p th:text="${#dates.format(allNotice.get(0).getLostDate(),'yyyy-MM-dd')}" style="display: inline"></p><br/>
+                动物种类：<p th:text="${allNotice.get(0).getVarieties().getName()}" style="display: inline"></p><br/>
+            </div>
+            <a class="deleteBtn" th:href="@{/deletePost(info=${allNotice.get(0).getNoticeId()})}" th:if="${currentUser.getUserid()==allNotice.get(0).getUserId()}">撤销帖子</a>
+        </div>
+        <div class='card' th:if="${allNotice.size()>=2}">
+            <header class='cardHeader'>
+                <i class='fab fa-facebook-f cardHeader_type'></i>
+                <span class='cardHeader_account' th:text="${allNotice.get(1).getUser().getUsername()}"></span>
+                <span class='cardHeader_date' th:text="${#dates.format(allNotice.get(1).getReleaseDate(),'yyyy-MM-dd HH:ss:mm')}"></span>
+            </header>
+            <div class='cardBody' >
+                动物姓名：<p th:text="${allNotice.get(1).getAnimalName()}" style="display: inline"></p><br/>
+                动物性别：<p th:text="${allNotice.get(1).getSex()==0?'雌性':'雄性'}" style="display: inline"></p><br/>
+                特征描述：<p th:text="${allNotice.get(1).getDescribe()}" style="display: inline"></p><br/>
+                丢失地点：<p th:text="${allNotice.get(1).getLostPlace()}" style="display: inline"></p><br/>
+                丢失时间：<p th:text="${#dates.format(allNotice.get(1).getLostDate(),'yyyy-MM-dd')}" style="display: inline"></p><br/>
+                动物种类：<p th:text="${allNotice.get(1).getVarieties().getName()}" style="display: inline"></p><br/>
+            </div>
+            <a class="deleteBtn" th:href="@{/deletePost(info=${allNotice.get(1).getNoticeId()})}" th:if="${currentUser.getUserid()==allNotice.get(1).getUserId()}">撤销帖子</a>
+        </div>
+        <div class='card' th:if="${allNotice.size()>=3}">
+            <header class='cardHeader'>
+                <i class='fab fa-facebook-f cardHeader_type'></i>
+                <span class='cardHeader_account' th:text="${allNotice.get(2).getUser().getUsername()}"></span>
+                <span class='cardHeader_date' th:text="${#dates.format(allNotice.get(2).getReleaseDate(),'yyyy-MM-dd HH:ss:mm')}"></span>
+            </header>
+            <div class='cardBody'>
+                动物姓名：<p th:text="${allNotice.get(2).getAnimalName()}" style="display: inline"></p><br/>
+                动物性别：<p th:text="${allNotice.get(2).getSex()==0?'雌性':'雄性'}" style="display: inline"></p><br/>
+                特征描述：<p th:text="${allNotice.get(2).getDescribe()}" style="display: inline"></p><br/>
+                丢失地点：<p th:text="${allNotice.get(2).getLostPlace()}" style="display: inline"></p><br/>
+                丢失时间：<p th:text="${#dates.format(allNotice.get(2).getLostDate(),'yyyy-MM-dd')}" style="display: inline"></p><br/>
+                动物种类：<p th:text="${allNotice.get(2).getVarieties().getName()}" style="display: inline"></p><br/>
+            </div>
+            <a class="deleteBtn" th:href="@{/deletePost(info=${allNotice.get(2).getNoticeId()})}" th:if="${currentUser.getUserid()==allNotice.get(2).getUserId()}">撤销帖子</a>
+        </div>
+
+    </div>
+    <a  class="pageshow" th:if="${arrayList.size()>0}" th:each="i:${arrayList}" th:href="@{/toSquarePage(currentPage=${i})}">[[${i}]]</a><br>
+
+
+
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+<script th:src="@{/asserts/js/sidebar.js}"></script>
+
+</body>
+</html>

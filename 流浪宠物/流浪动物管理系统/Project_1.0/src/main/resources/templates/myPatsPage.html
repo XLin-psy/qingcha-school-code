@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>我的申请列表页面</title>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/asserts/css/sidebar.css}" rel="stylesheet" type="text/css" media="all" />
+    <link th:href="@{/asserts/css/myPatsPage.css}" rel="stylesheet" type="text/css" media="all" />
+
+    <style>
+        .btn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .userphoto{
+            width: 130px;
+            height: 130px;
+            border-radius:50%;
+        }
+        .table-responsive{
+            position: fixed;
+            top: 100px;
+        }
+
+        .table-responsive{
+            width: 60%;
+        }
+        td{
+            height: 50px;
+            text-align: center;
+        }
+    </style>
+    <style>
+        .mypats_img
+        {
+            position: relative;
+            top: 15px;
+            height: 150px;
+            width: 150px;
+            border-radius:50%;
+        }
+        .patName{
+            position: relative;
+            top: 30px;
+        }
+        .pageshow{
+            position: relative;
+            margin-left: 30px;
+
+        }
+        .tip_1{
+            position: relative;
+            top: 300px;
+        }
+    </style>
+
+</head>
+<body>
+<div id="wrapper" style="left:0">
+    <div th:replace="~{common::commonSidebar}"></div>
+    <!--引入按钮-->
+    <button th:replace="~{common::commonBtn}"></button>
+
+    <div class="banner">
+        <h2 class="tip_1" th:if="${arrayList.size()==0}" style="color: #3ea2ee;">您还没有宠物哦，去领养一只小可爱吧</h2>
+        <div class="patsCard">
+            <div class="card" th:if="${myPats.size()>=1}">
+                <div class="additional">
+                    <div class="user-card">
+                        <img th:src="${patsPhotoFileName.get(myPats.get(0).getAnimal().getAnimalID())}" alt="动物照片" class="mypats_img">
+                        <div class="patName">
+                            爱称：<p th:text="${myPats.get(0).getAnimal().getAnimalName()}" style="display: inline"></p><br/>
+                            种类：<p th:text="${myPats.get(0).getAnimal().getVarieties().getName()}" style="display: inline"></p><br/><br/>
+                        </div>
+                    </div>
+                    <div class="more-info">
+                        <br/><h4>萌宠详细信息</h4><br/>
+                        性别：<p th:text="${myPats.get(0).getAnimal().getSex()}==1?'雄性':'雌性'" style="display: inline" ></p><br/>
+                        发现时间：<p th:text="${#dates.format(myPats.get(0).getAnimal().getFindDate(),'yyyy-MM-dd HH:ss:mm')}" style="display: inline" ></p><br/>
+                        领养时间：<p th:text="${#dates.format(myPats.get(0).getAdoptDate(),'yyyy-MM-dd HH:ss:mm')}" style="display: inline" ></p><br/>
+                        流浪地点：<p th:text="${myPats.get(0).getAnimal().getActivity()}" style="display: inline" ></p><br/>
+                        特征描述：<p th:text="${myPats.get(0).getAnimal().getDescribe()}" style="display: inline" ></p><br/>
+
+                    </div>
+                </div>
+            </div>
+            <div class="card green" th:if="${myPats.size()>=2}">
+                <div class="additional">
+                    <div class="user-card">
+                        <img th:src="${patsPhotoFileName.get(myPats.get(1).getAnimal().getAnimalID())}" alt="动物照片" class="mypats_img">
+                        <div class="patName">
+                            爱称：<p th:text="${myPats.get(1).getAnimal().getAnimalName()}" style="display: inline"></p><br/>
+                            种类：<p th:text="${myPats.get(1).getAnimal().getVarieties().getName()}" style="display: inline"></p><br/><br/>
+                        </div>
+                    </div>
+                    <div class="more-info">
+                        <br/><h4>萌宠详细信息</h4><br/>
+                        性别：<p th:text="${myPats.get(1).getAnimal().getSex()}==1?'雄性':'雌性'" style="display: inline" ></p><br/>
+                        发现时间：<p th:text="${#dates.format(myPats.get(1).getAnimal().getFindDate(),'yyyy-MM-dd HH:ss:mm')}" style="display: inline" ></p><br/>
+                        领养时间：<p th:text="${#dates.format(myPats.get(1).getAdoptDate(),'yyyy-MM-dd HH:ss:mm')}" style="display: inline" ></p><br/>
+                        流浪地点：<p th:text="${myPats.get(1).getAnimal().getActivity()}" style="display: inline" ></p><br/>
+                        特征描述：<p th:text="${myPats.get(1).getAnimal().getDescribe()}" style="display: inline" ></p><br/>
+                    </div>
+                </div>
+            </div>
+            <a  class="pageshow" th:if="${arrayList.size()>0}" th:each="i:${arrayList}" th:href="@{/toMyPetsPage(currentPage=${i})}">[[${i}]]</a><br>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+<script th:src="@{/asserts/js/sidebar.js}"></script>
+
+</body>
+</html>

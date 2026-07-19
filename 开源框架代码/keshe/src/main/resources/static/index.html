@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>消防员管理系统</title>
+    <!-- 引入Element UI样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .chart-container {
+            margin-top: 40px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 12px 0 rgba(0,0,0,.1);
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <!-- 导航菜单 -->
+    <el-menu mode="horizontal" @select="handleMenuSelect">
+        <el-menu-item index="list">人员管理</el-menu-item>
+        <el-menu-item index="chart">数据看板</el-menu-item>
+    </el-menu>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 列表页 -->
+        <div v-show="activeTab === 'list'">
+            <el-row :gutter="20" style="margin-bottom: 20px;">
+                <el-col :span="6">
+                    <el-input v-model="searchKey" placeholder="输入姓名或性别搜索" @change="loadData"></el-input>
+                </el-col>
+                <el-col :span="18" style="text-align: right;">
+                    <el-button type="primary" @click="showDialog('add')">新增人员</el-button>
+                    <el-button type="danger" @click="batchDelete" :disabled="selectedIds.length === 0">
+                        批量删除 ({{ selectedIds.length }})
+                    </el-button>
+                </el-col>
+            </el-row>
+
+            <!-- 数据表格 -->
+            <el-table
+                    :data="tableData"
+                    border
+                    @selection-change="handleSelectionChange"
+                    v-loading="loading">
+                <el-table-column type="selection" width="55"></el-table-column>
+                <el-table-column prop="name" label="姓名" width="120"></el-table-column>
+                <el-table-column prop="gender" label="性别" width="80"></el-table-column>
+                <el-table-column label="操作" width="180">
+                    <template slot-scope="scope">
+                        <el-button size="mini" @click="showDialog('edit', scope.row)">编辑</el-button>
+                        <el-button size="mini" type="danger" @click="deleteItem(scope.row.id)">删除</el-button>
+                    </template>
+                </el-table-column>
+            </el-table>
+
+            <!-- 分页 -->
+            <el-pagination
+                    style="margin-top: 20px;"
+                    @current-change="handlePageChange"
+                    :current-page="pagination.current"
+                    :page-size="pagination.size"
+                    :total="pagination.total"
+                    layout="total, prev, pager, next">
+            </el-pagination>
+        </div>
+
+        <!-- 数据看板 -->
+        <div v-show="activeTab === 'chart'" class="chart-container">
+            <div id="chart" style="width: 100%; height: 400px;"></div>
+        </div>
+
+        <!-- 新增/编辑对话框 -->
+        <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="40%">
+            <el-form :model="form" label-width="80px">
+                <el-form-item label="姓名">
+                    <el-input v-model="form.name"></el-input>
+                </el-form-item>
+                <el-form-item label="性别">
+                    <el-select v-model="form.gender">
+                        <el-option label="男" value="男"></el-option>
+                        <el-option label="女" value="女"></el-option>
+                    </el-select>
+                </el-form-item>
+            </el-form>
+            <span slot="footer">
+                <el-button @click="dialogVisible = false">取 消</el-button>
+                <el-button type="primary" @click="submitForm">确 定</el-button>
+            </span>
+        </el-dialog>
+    </div>
+</div>
+
+<!-- 引入Vue和Element UI -->
+<script src="https://unpkg.com/vue@2.7.14/dist/vue.js"></script>
+<script src="https://unpkg.com/element-ui/lib/index.js"></script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                activeTab: 'list',
+                searchKey: '',
+                tableData: [],
+                selectedIds: [],
+                loading: false,
+                pagination: {
+                    current: 1,
+                    size: 10,
+                    total: 0
+                },
+                dialogVisible: false,
+                form: {
+                    id: null,
+                    name: '',
+                    gender: '男'
+                },
+                chart: null
+            }
+        },
+        computed: {
+            dialogTitle() {
+                return this.form.id ? '编辑消防员信息' : '新增消防员'
+            }
+        },
+        mounted() {
+            this.loadData()
+            this.initChart()
+        },
+        methods: {
+            // 加载数据（含搜索和分页）
+            async loadData() {
+                this.loading = true
+                try {
+                    const res = await axios.get('/api/firemen/page', {
+                        params: {
+                            pageNum: this.pagination.current,
+                            pageSize: this.pagination.size,
+                            search: this.searchKey
+                        }
+                    })
+                    this.tableData = res.data.data.records
+                    this.pagination.total = res.data.data.total
+                } catch (error) {
+                    this.$message.error('数据加载失败')
+                } finally {
+                    this.loading = false
+                }
+            },
+
+            // 初始化图表
+            initChart() {
+                this.chart = echarts.init(document.getElementById('chart'))
+                window.addEventListener('resize', () => this.chart.resize())
+            },
+
+            // 更新图表数据
+            async updateChart() {
+                const res = await axios.get('/api/firemen/list')
+                const data = res.data.data
+
+                const option = {
+                    title: { text: '性别分布统计' },
+                    tooltip: { trigger: 'item' },
+                    series: [{
+                        type: 'pie',
+                        data: this.calculateGenderData(data),
+                        radius: '55%',
+                        emphasis: { itemStyle: { shadowBlur: 10 } }
+                    }]
+                }
+                this.chart.setOption(option)
+            },
+
+            // 计算性别分布
+            calculateGenderData(data) {
+                const genderMap = data.reduce((acc, cur) => {
+                    acc[cur.gender] = (acc[cur.gender] || 0) + 1
+                    return acc
+                }, {})
+                return Object.entries(genderMap).map(([name, value]) => ({ name, value }))
+            },
+
+            // 处理分页变化
+            handlePageChange(page) {
+                this.pagination.current = page
+                this.loadData()
+            },
+
+            // 显示对话框
+            showDialog(type, row) {
+                if (type === 'edit') {
+                    this.form = { ...row }
+                } else {
+                    this.form = { id: null, name: '', gender: '男' }
+                }
+                this.dialogVisible = true
+            },
+
+            // 提交表单
+            async submitForm() {
+                try {
+                    const url = this.form.id ? '/api/firemen' : '/api/firemen'
+                    const method = this.form.id ? 'put' : 'post'
+
+                    await axios[method](url, this.form)
+                    this.$message.success('操作成功')
+                    this.dialogVisible = false
+                    this.loadData()
+                } catch (error) {
+                    this.$message.error('操作失败')
+                }
+            },
+
+            // 批量删除
+            async batchDelete() {
+                try {
+                    await axios.delete('/api/firemen/batch', { data: this.selectedIds })
+                    this.$message.success(`成功删除 ${this.selectedIds.length} 条数据`)
+                    this.selectedIds = []
+                    this.loadData()
+                } catch (error) {
+                    this.$message.error('删除失败')
+                }
+            },
+
+            // 单个删除
+            async deleteItem(id) {
+                try {
+                    await axios.delete(`/api/firemen/${id}`)
+                    this.$message.success('删除成功')
+                    this.loadData()
+                } catch (error) {
+                    this.$message.error('删除失败')
+                }
+            },
+
+            // 切换菜单
+            handleMenuSelect(index) {
+                this.activeTab = index
+                if (index === 'chart') {
+                    this.$nextTick(() => {
+                        this.chart.resize()
+                        this.updateChart()
+                    })
+                }
+            },
+
+            // 处理多选
+            handleSelectionChange(selection) {
+                this.selectedIds = selection.map(item => item.id)
+            }
+        }
+    })
+</script>
+</body>
+</html>

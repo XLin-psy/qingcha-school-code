@@ -1,0 +1,79 @@
+
+
+/*.img2{*/
+/*    position: relative;!*相对定位*!*/
+/*    animation: anim 5s infinite alternate;!*动画执行时间为5秒，并且重复执行*!*/
+/*    -webkit-animation: anim 5s infinite alternate;!* 按反方向执行*!*/
+
+
+/*}*/
+/*@keyframes anim {*/
+/*    0%{ background-color: darkgray;left: 0px;top: 0px}!*颜色和移动*!*/
+/*    25%{background-color: blue;left: 200px;top: 0px}*/
+/*    50%{background-color: blueviolet;left: 200px;top: 200px}*/
+/*    75%{background-color: red;left: 0px;top: 200px}*/
+/*    100%{background-color: black;left: 0px;top: 0px}*/
+/*}*/
+/*@-webkit-keyframes anim {!*适配Chrome浏览器*!*/
+/*    0%{ background-color: darkgray;left: 0px;top: 0px}*/
+/*    25%{background-color: blue;left: 200px;top: 0px}*/
+/*    50%{background-color: blueviolet;left: 200px;top: 200px}*/
+/*    75%{background-color: red;left: 0px;top: 200px}*/
+/*    100%{background-color: black;left: 0px;top: 0px}*/
+/*}*/
+.body{
+    position: relative;
+    top: 100px;
+}
+.cube{
+    width: 300px;
+    height: 300px;
+    margin: 100px auto;
+    transform-style: preserve-3d;
+    transform: rotateX(45deg) rotateZ(45deg);
+    animation: rotate 20s infinite linear;
+
+}
+
+.cube>div{
+    width: 300px;
+    height: 300px;
+    opacity: 0.7;
+    position: absolute;
+
+}
+.img3{
+    width: 300px;
+    height: 300px;
+    vertical-align: top;
+
+}
+.box1{
+    transform: rotateY(90deg) translateZ(150px);
+
+}
+.box2{
+    transform: rotateY(-90deg) translateZ(150px);
+}
+.box3{
+    transform: rotateX(90deg) translateZ(150px);;
+}
+.box4{
+    transform: rotateX(-90deg) translateZ(150px);;
+}
+.box5{
+    transform: translateZ(150px);
+}
+.box6{
+    transform: rotateY(-180deg) translateZ(150px);
+}
+@keyframes rotate {
+    form{
+        transform: rotateX(0) rotateZ(0);
+    }
+    to{
+        transform: rotateX(1turn) rotateZ(1turn);
+    }
+}
+
+

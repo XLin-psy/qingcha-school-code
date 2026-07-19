@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.UserProfileMapper">
+    <resultMap id="userProfileResultMap" type="com.example.entity.UserProfile">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="realName" column="real_name"/>
+        <result property="gender" column="gender"/>
+        <result property="birthday" column="birthday"/>
+        <result property="address" column="address"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="userProfileResultMap">
+        SELECT * FROM UserProfile WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insertUserProfile">
+        INSERT INTO UserProfile(user_id, real_name, gender, birthday, address)
+        VALUES(#{userId}, #{realName}, #{gender}, #{birthday}, #{address})
+    </insert>
+</mapper>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Maven模型版本 -->
+    <modelVersion>4.0.0</modelVersion>
+    
+    <!-- 继承Spring Boot父POM -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.6.13</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 项目基本信息 -->
+    <groupId>com.example</groupId>
+    <artifactId>enterprise-training</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>  <!-- 父项目打包类型为pom -->
+    <name>enterprise-training</name>
+
+    <!-- 子模块定义 -->
+    <modules>
+        <module>training-core</module>  <!-- 核心服务模块 -->
+        <module>training-ui</module>   <!-- 前端展示模块 -->
+        <module>training-ui2</module>  <!-- 备用前端模块 -->
+    </modules>
+
+    <!-- 全局属性配置 -->
+    <properties>
+        <java.version>17</java.version>  <!-- JDK版本 -->
+        <spring-cloud.version>2021.0.5</spring-cloud.version>  <!-- Spring Cloud版本 -->
+        <spring-cloud-alibaba.version>2021.0.5.0</spring-cloud-alibaba.version>  <!-- Spring Cloud Alibaba版本 -->
+    </properties>
+
+    <!-- 依赖管理 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Cloud依赖管理 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>  <!-- 导入式依赖管理 -->
+            </dependency>
+            
+            <!-- Spring Cloud Alibaba依赖管理 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>  <!-- 导入式依赖管理 -->
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

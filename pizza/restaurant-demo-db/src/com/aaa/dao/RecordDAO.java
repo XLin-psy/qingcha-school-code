@@ -1,0 +1,51 @@
+package com.aaa.dao;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.aaa.util.CommonUtil;
+import com.aaa.util.DbUtils;
+
+/**
+ * 交易记录
+ */
+public class RecordDAO {
+    // 表头列名，用于JTable中展示的表头，有多少列就写多少个字段在这里
+    public static final Object[] columnNames = {"ID", "手机号", "时间", "交易金额 ", "余额", "交易内容", "备注"};
+
+    /**
+     * 单条件查询
+     *
+     * @param col
+     *            要查询的列
+     * @param text
+     *            查询的内容
+     * @return
+     */
+    public static Object[][] search(int col, String text) {
+        String sql = "select id,mobile,created_time,amount,balance,detail,remark from pizza_record ";
+        List param = new ArrayList();
+        if (CommonUtil.isNotEmpty(text)) {
+            if (col == 1) {
+                sql += " where mobile =? ";
+                param.add(text);
+            }
+        }
+        return CommonUtil.toArray(DbUtils.queryList(sql, param, 7));
+    }
+
+    /**
+     * 添加数据
+     *
+     * @param obj
+     */
+    public static void add(Object[] obj) {
+        String sql = "insert into pizza_record(mobile,created_time,amount,balance,detail,remark) values(?,?,?,?,?,?)";
+        List param = new ArrayList();
+        for (int i = 1; i < obj.length; i++) {
+            param.add(obj[i]);
+        }
+        DbUtils.executeUpdate(sql, param);
+    }
+
+}

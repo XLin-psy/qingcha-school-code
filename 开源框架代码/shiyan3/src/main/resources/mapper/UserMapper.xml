@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.shiyan3.mapper.UserMapper">
+    <resultMap id="UserResultMap" type="User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+    </resultMap>
+
+    <resultMap id="UserWithAssociationsResultMap" type="User" extends="UserResultMap">
+        <!-- 一对一关联 UserProfile -->
+        <association property="userProfile" column="id"
+                     select="org.example.shiyan3.mapper.UserProfileMapper.getUserProfileByUserId"/>
+        <!-- 一对多关联 Question -->
+        <collection property="questions" column="id"
+                    select="org.example.shiyan3.mapper.QuestionMapper.getQuestionsByUserId"/>
+    </resultMap>
+
+    <select id="getUserById" resultMap="UserResultMap">
+        SELECT * FROM User WHERE id = #{id}
+    </select>
+
+    <select id="getUserByUsername" resultMap="UserResultMap">
+        SELECT * FROM User WHERE username = #{username}
+    </select>
+
+    <select id="getAllUsers" resultMap="UserResultMap">
+        SELECT * FROM User
+    </select>
+
+    <insert id="insertUser" parameterType="User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO User(username, password)
+        VALUES(#{username}, #{password})
+    </insert>
+
+    <update id="updateUser" parameterType="User">
+        UPDATE User
+        SET username=#{username}, password=#{password}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteUser">
+        DELETE FROM User WHERE id=#{id}
+    </delete>
+
+    <select id="getUserWithAssociations" resultMap="UserWithAssociationsResultMap">
+        SELECT * FROM User WHERE id = #{id}
+    </select>
+</mapper>

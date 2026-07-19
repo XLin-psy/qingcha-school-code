@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>管理员后台页面</title>
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <script th:src="@{/asserts/js/sidebar.js}"></script>
+    <link th:href="@{/asserts/css/adminPage.css}" rel="stylesheet" type="text/css" media="all" />
+    <style>
+        .adminBtn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        a{
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper" style="left:0;">
+        <!--引入公共侧边栏-->
+        <div th:replace="~{adminCommonPage::commonSidebar}"></div>
+
+        <!--引入按钮-->
+        <button th:replace="~{adminCommonPage::commonBtn}"></button>
+        <!-- 内容区域 -->
+        <div class="banner">
+            <h2>管理员页面页面</h2>
+        </div>
+    </div>
+
+</body>
+</html>

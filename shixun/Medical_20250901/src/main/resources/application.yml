@@ -1,0 +1,17 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+      driver-class-name: com.mysql.jdbc.Driver
+      url:
+        username: root
+        password: 123456
+        mybatis:
+          mapper-locations: classpath:mapper/*Mapper.xml //写mapper文件的路径
+          type-aliases-package: com.qst.pojo //写实体类的包名
+logging:
+  level:com.qst.controller:debug
+pagehelper:
+ helper- dialect: mysql
+

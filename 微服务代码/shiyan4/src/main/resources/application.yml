@@ -1,0 +1,17 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: sentinel-demo
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      eager: true  # 立即向Sentinel Dashboard发送心跳
+      web-context-unify: false  # 关闭上下文整合
+
+feign:
+  sentinel:
+    enabled: true  # 开启Feign对Sentinel的支持

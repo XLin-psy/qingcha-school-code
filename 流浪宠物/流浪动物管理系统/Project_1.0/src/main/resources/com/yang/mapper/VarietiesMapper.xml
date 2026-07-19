@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yang.mapper.VarietiesMapper">
+    <cache type="org.mybatis.caches.ehcache.EhcacheCache"></cache>
+
+    <select id="getAllVarieties" resultType="map">
+        select * from varieties
+    </select>
+
+    <select id="getVarietiesById" resultType="com.yang.bean.Varieties">
+        select * from varieties where VarietiesID=#{id}
+    </select>
+
+
+</mapper>

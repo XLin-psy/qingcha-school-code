@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.clubmanage.dao.ClubDao">
+    <!-- 查询所有社团 -->
+    <select id="selectAllClubs" resultType="com.example.clubmanage.entity.Club">
+        SELECT * FROM clubs
+    </select>
+
+    <!-- 按风格统计社团数量 -->
+    <select id="countClubsByStyle" resultType="java.util.Map">
+        SELECT style as name, COUNT(*) as value FROM clubs GROUP BY style
+    </select>
+
+    <!-- 分页查询 -->
+    <select id="selectClubsByPage" resultType="com.example.clubmanage.entity.Club">
+        SELECT * FROM clubs
+        <where>
+            <if test="search != null and search != ''">
+                name LIKE CONCAT('%', #{search}, '%') OR
+                style LIKE CONCAT('%', #{search}, '%') OR
+                description LIKE CONCAT('%', #{search}, '%')
+            </if>
+        </where>
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取总数 -->
+    <select id="selectTotalCount" resultType="int">
+        SELECT COUNT(*) FROM clubs
+        <where>
+            <if test="search != null and search != ''">
+                name LIKE CONCAT('%', #{search}, '%') OR
+                style LIKE CONCAT('%', #{search}, '%') OR
+                description LIKE CONCAT('%', #{search}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询社团 -->
+    <select id="selectClubById" resultType="com.example.clubmanage.entity.Club">
+        SELECT * FROM clubs WHERE id = #{id}
+    </select>
+
+    <!-- 新增社团 -->
+    <insert id="insertClub" parameterType="com.example.clubmanage.entity.Club" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO clubs (name, style, description, member_count, logo_path, create_time, update_time)
+        VALUES (#{name}, #{style}, #{description}, #{memberCount}, #{logoPath}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新社团 -->
+    <update id="updateClub" parameterType="com.example.clubmanage.entity.Club">
+        UPDATE clubs
+        SET name = #{name},
+            style = #{style},
+            description = #{description},
+            member_count = #{memberCount},
+            logo_path = #{logoPath},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除社团 -->
+    <delete id="deleteClub">
+        DELETE FROM clubs WHERE id = #{id}
+    </delete>
+
+    <!-- 批量删除 -->
+    <delete id="batchDeleteClubs">
+        DELETE FROM clubs WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 模糊查询 -->
+    <select id="searchClubs" resultType="com.example.clubmanage.entity.Club">
+        SELECT * FROM clubs
+        WHERE name LIKE CONCAT('%', #{keyword}, '%') OR
+            style LIKE CONCAT('%', #{keyword}, '%') OR
+            description LIKE CONCAT('%', #{keyword}, '%')
+    </select>
+</mapper>

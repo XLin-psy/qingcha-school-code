@@ -1,0 +1,97 @@
+.el-container {
+  height: 100%;
+
+  .el-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e6e9eb;
+    padding: 15px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .el-breadcrumb {
+      margin-top: 5px;
+    }
+  }
+
+  .el-main {
+    box-sizing: border-box;
+    margin: 20px 15px 10px 20px;
+    background-color: #fff;
+    border-top: 3px solid #e8ebed;
+    padding: 0;
+    overflow: hidden;
+
+    .main-title {
+      height: 60px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #e6e9eb;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+
+      h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .search-add-container {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-top: 5px;
+      }
+
+      .search-col {
+        width: 300px;  /* 缩小搜索框宽度 */
+        margin: 0 10px 0 0;
+      }
+
+      .new-add {
+        height: 40px;
+        margin: 0;
+      }
+    }
+  }
+
+  .el-table {
+    padding: 0px 20px;
+    border: 0;
+
+    .demo-table-expand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .demo-table-expand .el-form-item {
+      margin: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-btn-update {
+      height: 45px;
+      font-size: 12px;
+    }
+    .table-btn-delete {
+      height: 45px;
+      font-size: 12px;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yang.mapper.AdoptRelationshipMapper">
+
+    <cache type="org.mybatis.caches.ehcache.EhcacheCache"></cache>
+    <insert id="insertAdoptRequest">
+        <selectKey order="BEFORE" resultType="integer" keyProperty="id">
+            select Max(id)+1 from adoptrelationship
+        </selectKey>
+
+        INSERT INTO adoptrelationship(ID,UserID,AnimalID,State,DealWith)
+        VALUES(#{id},#{userID},#{animalID},0,0)
+    </insert>
+
+    <insert id="insertAdoptRequestAtFirst">
+        INSERT INTO adoptrelationship(ID,UserID,AnimalID,State,DealWith)
+        VALUES(#{id},#{userID},#{animalID},0,0)
+    </insert>
+
+    <select id="getAdoptRelationship" resultMap="myAdoptRelationship">
+        SELECT adoptrelationship.id,adoptrelationship.AnimalID aid,animal.AnimalName animalName,animal.Sex animalSex,adoptrelationship.State,
+               adoptrelationship.DealWith,admin.UserName adminName
+        FROM adoptrelationship
+                 LEFT JOIN animal ON adoptrelationship.AnimalID=animal.AnimalID
+                 LEFT JOIN admin ON adoptrelationship.AdminID = admin.AdminID
+        WHERE adoptrelationship.UserID=#{userId}
+    </select>
+
+    <resultMap id="myAdoptRelationship" type="com.yang.bean.AdoptRelationship">
+        <result property="animal.animalID" column="aid"/>
+        <result property="animal.sex" column="animalSex"/>
+        <result property="animal.animalName" column="animalName"/>
+        <result property="admin.userName" column="adminName"/>
+    </resultMap>
+
+    <select id="getAdoptRelationshipByUserIDAndAnimalID" resultType="com.yang.bean.AdoptRelationship">
+        SELECT * FROM adoptrelationship WHERE userid=#{userid} AND animalid=#{animalId}
+    </select>
+
+    <select id="getNumberOfAdoptRelationship" resultType="int">
+        select count(*) from adoptrelationship
+    </select>
+
+    <select id="getNumberOfAdoptRelationshipAtUntreated" resultType="int">
+        SELECT COUNT(*) FROM adoptrelationship WHERE DealWith=0
+    </select>
+
+
+    <select id="getAdoptRelationshipAtUntreated" resultMap="myAdoptRelationshipAtUntreated">
+        SELECT user.UserName,user.userid,user.Sex usersex,user.`Address`,user.`Experience`,
+               animal.`AnimalName`,varieties.`name`,user.telephone,animal.`Conditions`,animal.`Photo`,
+               animal.animalid
+        FROM adoptrelationship
+                 LEFT JOIN animal ON adoptrelationship.AnimalID=animal.AnimalID
+                 LEFT JOIN admin ON adoptrelationship.AdminID = admin.AdminID
+                 LEFT JOIN `user` ON user.`UserID`=adoptrelationship.`UserID`
+                 LEFT JOIN varieties ON varieties.`VarietiesID`=animal.`VarietiesID`
+        WHERE adoptrelationship.`DealWith`=0
+            LIMIT #{startNo},#{pageSize}
+    </select>
+
+    <resultMap id="myAdoptRelationshipAtUntreated" type="com.yang.bean.AdoptRelationship">
+        <result property="user.userid" column="userid"/>
+        <result property="user.username" column="username"/>
+        <result property="user.sex" column="usersex"/>
+        <result property="user.address" column="address"/>
+        <result property="user.telephone" column="telephone"/>
+        <result property="animal.animalName" column="animalName"/>
+        <result property="animal.varieties.name" column="name"/>
+        <result property="animal.sex" column="animalSex"/>
+        <result property="animal.conditions" column="Conditions"/>
+        <result property="animal.photo" column="photo"/>
+        <result property="animal.animalID" column="animalid"/>
+    </resultMap>
+
+    <update id="updateAdoptRelationshipByAgreeToAdopt">
+        UPDATE adoptrelationship SET state=1,DealWith=1,AdminID=#{adminId},AdoptDate=#{date}
+        WHERE `UserID`=#{userId} AND animalId=#{animalId}
+    </update>
+
+    <update id="updateAdoptRelationshipByRefuseToAdopt">
+        UPDATE adoptrelationship SET state=0,DealWith=1,AdminID=#{adminId}
+        WHERE `UserID`=#{userId} AND animalId=#{animalId}
+    </update>
+
+
+
+    <select id="getAdoptRelationshipInfoByUserIdAndAnimalId" resultMap="myAdoptRelationshipInfoByUserIdAndAnimalId">
+        SELECT animal.*,`adoptrelationship`.`AdoptDate`,varieties.* FROM `adoptrelationship`
+         LEFT JOIN animal ON adoptrelationship.`AnimalID`=animal.`AnimalID`
+         LEFT JOIN varieties ON varieties.`VarietiesID`=animal.`VarietiesID`
+        WHERE adoptrelationship.`UserID`=#{userId} AND adoptrelationship.state=1
+            LIMIT #{startNo},#{pageSize}
+    </select>
+
+    <resultMap id="myAdoptRelationshipInfoByUserIdAndAnimalId" type="com.yang.bean.AdoptRelationship">
+        <result property="animal.animalName" column="animalName"/>
+        <result property="animal.varieties.name" column="name"/>
+        <result property="animal.sex" column="sex"/>
+        <result property="animal.photo" column="photo"/>
+        <result property="animal.animalID" column="animalid"/>
+        <result property="animal.findDate" column="finddate"/>
+        <result property="animal.activity" column="activity"/>
+        <result property="animal.describe" column="Describe"/>
+    </resultMap>
+
+    <select id="getNumberOfAdoptPatsByUserId" resultType="int">
+        SELECT COUNT(*) FROM `adoptrelationship` WHERE userid=#{userId} AND adoptrelationship.state=1
+    </select>
+
+    <update id="updateAdoptRelationshipByAgainRequest">
+        UPDATE adoptrelationship SET DealWith = 0 WHERE userid=#{userId} AND animalid = #{animalId}
+    </update>
+
+    <delete id="deleteAdoptRelationshipByApplicationCanceled">
+        DELETE FROM adoptrelationship  WHERE userid=#{userId} AND animalid = #{animalId}
+    </delete>
+
+    <select id="getAdoptRelationshipByUserId" resultType="com.yang.bean.AdoptRelationship">
+        select * from adoptrelationship WHERE userid=#{userId}
+    </select>
+
+
+
+
+
+</mapper>

@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>宠物列表展示页面</title>
+<!--    <link rel='stylesheet' href='http://cdn.bootstrapmb.com/fontawesome/4.7.0/css/font-awesome.min.css'>-->
+    <link rel="stylesheet" th:href="@{/asserts/css/patliststyle.css}" type="text/css">
+
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/asserts/css/sidebar.css}" rel="stylesheet" type="text/css" media="all" />
+    <style>
+        .btn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .userphoto{
+            width: 130px;
+            height: 130px;
+            border-radius:50%;
+        }
+
+        .adoptBtn{
+            position: absolute;
+            color: brown;
+            bottom: 150px;
+        }
+        .pageshow{
+            position: relative;
+            margin-left: 30px;
+            bottom: 60px;
+        }
+    </style>
+
+</head>
+<body>
+    <div id="wrapper" style="left:0">
+        <div th:replace="~{common::commonSidebar}"></div>
+        <!--引入按钮-->
+        <button th:replace="~{common::commonBtn}"></button>
+        <div class="banner">
+            <div class="container">
+                <div class="card" th:if="${animals.size()>=1}">
+                    <img th:src="@{${animalPhotoFileName.get(animals.get(0).getAnimalID())}}" alt="Person" class="card__image">
+                    <p class="card__name">姓名：[[${animals.get(0).getAnimalName()}]]</p>
+                    <p class="card__name">状态：[[${animals.get(0).getState()==1?'被领养':'未领养'}]]</p>
+                    <p class="card__name">性格：[[${animals.get(0).getDescribe()}]]</p>
+                    <p class="card__name">性别：[[${animals.get(0).getSex()==1?'雄性':'雌性'}]]</p>
+                    <p class="card__name">活动地点：[[${animals.get(0).getActivity()}]]</p>
+                    <p class="card__name">领养条件：[[${animals.get(0).getconditions()}]]</p>
+                    <br/><br/>
+                    <a class="adoptBtn" th:href="@{/adoptRequest(adoptAnimalId=${animals.get(0).getAnimalID()})}">领养</a>
+                </div>
+                <div class="card" th:if="${animals.size()>=2}">
+                    <img th:src="@{${animalPhotoFileName.get(animals.get(1).getAnimalID())}}" alt="Person" class="card__image">
+                    <p class="card__name">姓名：[[${animals.get(1).getAnimalName()}]]</p>
+                    <p class="card__name">状态：[[${animals.get(1).getState()==1?'被领养':'未领养'}]]</p>
+                    <p class="card__name">性格：[[${animals.get(1).getDescribe()}]]</p>
+                    <p class="card__name">性别：[[${animals.get(1).getSex()==1?'雄性':'雌性'}]]</p>
+                    <p class="card__name">活动地点：[[${animals.get(1).getActivity()}]]</p>
+                    <p class="card__name">领养条件：[[${animals.get(1).getconditions()}]]</p>
+                    <br/><br/>
+                    <a class="adoptBtn" th:href="@{/adoptRequest(adoptAnimalId=${animals.get(1).getAnimalID()})}">领养</a>
+
+                </div>
+                <div class="card" th:if="${animals.size()>=3}">
+                    <img th:src="@{${animalPhotoFileName.get(animals.get(2).getAnimalID())}}" alt="Person" class="card__image">
+                    <p class="card__name">姓名：[[${animals.get(2).getAnimalName()}]]</p>
+                    <p class="card__name">状态：[[${animals.get(2).getState()==1?'被领养':'未领养'}]]</p>
+                    <p class="card__name">性格：[[${animals.get(2).getDescribe()}]]</p>
+                    <p class="card__name">性别：[[${animals.get(2).getSex()==1?'雄性':'雌性'}]]</p>
+                    <p class="card__name">活动地点：[[${animals.get(2).getActivity()}]]</p>
+                    <p class="card__name">领养条件：[[${animals.get(2).getconditions()}]]</p>
+                    <br/><br/>
+                    <a class="adoptBtn" th:href="@{/adoptRequest(adoptAnimalId=${animals.get(2).getAnimalID()})}">领养</a>
+                </div>
+
+            </div>
+            <a  class="pageshow" th:each="i:${list}" th:href="@{/toPatListPage(currentPage=${i})}">[[${i}]]</a><br>
+
+        </div>
+
+    </div>
+
+
+    <!-- partial -->
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <script th:src="@{/asserts/js/sidebar.js}"></script>
+</body>
+</html>

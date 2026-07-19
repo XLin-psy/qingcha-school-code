@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.QuestionMapper">
+    <resultMap id="questionResultMap" type="com.example.entity.Question">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="questionResultMap">
+        SELECT * FROM Question WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insertQuestion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO Question(user_id, title, content, created_at)
+        VALUES(#{userId}, #{title}, #{content}, #{createdAt})
+    </insert>
+</mapper>

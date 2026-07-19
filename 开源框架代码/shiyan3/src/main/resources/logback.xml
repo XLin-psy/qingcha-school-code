@@ -1,0 +1,15 @@
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 配置 MyBatis 相关的日志级别为 DEBUG，以获取详细信息 -->
+    <logger name="org.apache.ibatis" level="DEBUG"/>
+    <logger name="com.example.mapper" level="DEBUG"/> <!-- 替换为你的 Mapper 接口所在包名 -->
+
+    <root level="info">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

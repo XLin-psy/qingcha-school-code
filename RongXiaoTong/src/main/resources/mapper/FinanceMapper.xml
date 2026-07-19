@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qst.crop.dao.FinanceDao">
+  <resultMap id="BaseResultMap" type="com.qst.crop.entity.Finance">
+    <result column="bank_id" jdbcType="INTEGER" property="bankId" />
+    <result column="own_name" jdbcType="VARCHAR" property="ownName" />
+    <result column="real_name" jdbcType="VARCHAR" property="realName" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+    <result column="money" jdbcType="DECIMAL" property="money" />
+    <result column="rate" jdbcType="DECIMAL" property="rate" />
+    <result column="repayment" jdbcType="INTEGER" property="repayment" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <resultMap id="IntentionResultMap" type="com.qst.crop.entity.Intention">
+    <result column="real_name" jdbcType="VARCHAR" property="realName" />
+    <result column="user_name" jdbcType="VARCHAR" property="userName" />
+    <result column="address" jdbcType="VARCHAR" property="address" />
+    <result column="amount" jdbcType="INTEGER" property="amount" />
+    <result column="application" jdbcType="VARCHAR" property="application" />
+    <result column="item" jdbcType="VARCHAR" property="item" />
+    <result column="repayment_period" jdbcType="INTEGER" property="repaymentPeriod" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    finance_id, bank_id, own_name,real_name, status, remark, money, rate, repayment, create_time,
+    update_time
+  </sql>
+  <select id="selectByFinance" parameterType="com.qst.crop.entity.Finance" resultMap="BaseResultMap">
+    select 
+    *
+    from tb_finance
+    <where>
+      <if test="bankId != null">
+        and bank_id = #{bankId,jdbcType=INTEGER}
+      </if>
+      <if test="ownName != null">
+        and own_name = #{ownName,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultType="com.qst.crop.entity.Finance">
+    select
+    *
+    from tb_finance
+    where finance_id = #{financeId,jdbcType=INTEGER}
+  </select>
+<!--    <select id="selectIntentionByName" resultType="com.qst.crop.entity.Intention">-->
+<!--      SELECT intention,address,amount,application,item FROM tb_financing_intention WHERE user_name = #{name}-->
+<!--    </select>-->
+  <select id="selectIntentionByName" parameterType="java.lang.String" resultMap="IntentionResultMap">
+    SELECT real_name,address,amount,application,item,repayment_period,area,phone
+    FROM tb_financing_intention WHERE user_name = #{name} limit 1
+  </select>
+  <select id="selectAvatarByName" resultType="java.lang.String">
+    SELECT avatar FROM tb_user WHERE user_name = #{userName}
+  </select>
+  <select id="selectRecommend" resultType="com.qst.crop.entity.Recommend">
+    SELECT user_name,real_name,phone,address,area,item,amount
+    FROM tb_financing_intention WHERE item = #{product} AND user_name != #{name}
+  </select>
+  <select id="selectIntentionProductByName" resultType="java.lang.String">
+    SELECT item FROM tb_financing_intention WHERE user_name = #{name}
+  </select>
+  <select id="selectAllProductByName" resultType="java.lang.String">
+    SELECT title FROM tb_order WHERE own_name = #{name}
+  </select>
+  <select id="selectAmountByName" resultType="java.lang.Integer">
+    SELECT amount FROM tb_financing_intention WHERE user_name = #{name}
+  </select>
+  <select id="selectMoneyByBankId" resultType="java.math.BigDecimal">
+    SELECT money FROM tb_bank WHERE bank_id = #{bankId}
+  </select>
+  <select id="selectBankById" resultType="com.qst.crop.entity.Bank">
+    SELECT * FROM tb_bank WHERE bank_id = #{bankId}
+  </select>
+  <select id="selectIntention" resultType="com.qst.crop.entity.Intention">
+    SELECT real_name,user_name,address,amount,application,item,repayment_period,area from tb_financing_intention WHERE user_name = #{name} limit 1
+  </select>
+  <select id="selectIfApply" resultType="com.qst.crop.entity.Finance">
+    select * from tb_finance where own_name = #{name}
+  </select>
+  <select id="selectPhoneAddressByName" resultType="java.lang.String">
+    select phone,address from tb_user where user_name = #{name}
+  </select>
+  <select id="selectNameByAuth" resultType="java.lang.String">
+    select authorization from tb_user where user_name = #{name}
+  </select>
+    <select id="selectAllRecommend" resultType="com.qst.crop.entity.Recommend">
+      SELECT
+      tb_financing_intention.id,
+      tb_financing_intention.user_name,
+      tb_financing_intention.real_name,
+      tb_financing_intention.address,
+      tb_financing_intention.amount,
+      tb_financing_intention.application,
+      tb_financing_intention.item,
+      tb_financing_intention.repayment_period,
+      tb_financing_intention.area,
+      tb_financing_intention.phone,
+      tb_financing_intention.create_time,
+      tb_financing_intention.update_time,
+      tb_user.avatar
+      FROM
+      tb_financing_intention ,
+      tb_user
+      WHERE
+      tb_user.user_name = tb_financing_intention.user_name AND
+      tb_financing_intention.item LIKE "%"#{item}"%" AND
+      tb_financing_intention.address LIKE "%"#{address}"%" AND
+      tb_user.user_name != #{name}
+      Limit 10
+
+
+
+    </select>
+  <select id="selectWithNoneIntention" resultType="com.qst.crop.entity.Recommend">
+    SELECT
+    tb_financing_intention.id,
+    tb_financing_intention.user_name,
+    tb_financing_intention.real_name,
+    tb_financing_intention.address,
+    tb_financing_intention.amount,
+    tb_financing_intention.application,
+    tb_financing_intention.item,
+    tb_financing_intention.repayment_period,
+    tb_financing_intention.area,
+    tb_financing_intention.phone,
+    tb_financing_intention.create_time,
+    tb_financing_intention.update_time,
+    tb_user.avatar
+    FROM
+    tb_financing_intention ,
+    tb_user
+    WHERE
+    tb_user.user_name = tb_financing_intention.user_name
+    AND
+    tb_user.user_name != #{name}
+    Limit 10
+
+  </select>
+
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_finance
+    where finance_id = #{financeId,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteIntentionByName">
+    DELETE FROM tb_financing_intention WHERE user_name = #{name}
+  </delete>
+  <insert id="insertSelective" parameterType="com.qst.crop.entity.Finance">
+    insert into tb_finance
+
+      (bank_id,own_name,real_name,status,money,rate,repayment,create_time,update_time,phone,id_num,file_info)
+
+    values (#{bankId},#{ownName},#{realName},#{status},
+      #{money},#{rate},
+      #{repayment},
+      #{createTime},
+     #{updateTime},
+            #{phone},
+            #{idNum},
+            #{fileInfo})
+
+  </insert>
+  <insert id="insertIntentionByName" parameterType="com.qst.crop.entity.Intention">
+    INSERT INTO tb_financing_intention (user_name,real_name,address,amount,application,item,repayment_period,area,phone,create_time,update_time)
+    VALUES (#{userName},#{realName},#{address},#{amount},#{application},#{item},#{repaymentPeriod},#{area},#{phone},#{createTime},#{updateTime})
+  </insert>
+    <insert id="insertMulti" parameterType="com.qst.crop.entity.Finance">
+      insert into tb_finance
+      (bank_id,own_name,real_name,phone,id_num,status,money,rate,repayment,create_time,update_time,combination_name1,combination_phone1,
+       combination_idnum1,combination_name2,combination_phone2,combination_idnum2,file_info)
+
+      values (#{bankId},#{ownName},#{realName},#{phone},#{idNum},#{status},
+              #{money},#{rate},#{repayment},#{createTime},#{updateTime},
+              #{combinationName1},#{combinationPhone1},#{combinationIdnum1},#{combinationName2},#{combinationPhone2},
+              #{combinationIdnum2},#{fileInfo})
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.qst.crop.entity.Finance">
+    update tb_finance
+    <set>
+
+
+      <if test="realName != null">
+        real_name = #{realName},
+      </if>
+      <if test="phone != null">
+        phone = #{phone},
+      </if>
+      <if test="idNum != null">
+        id_num = #{idNum},
+      </if>
+
+
+      <if test="money != null">
+        money = #{money},
+      </if>
+
+      <if test="repayment != null">
+        repayment = #{repayment},
+      </if>
+
+      <if test="updateTime != null">
+        update_time = #{updateTime},
+      </if>
+      <if test="combinationName1 != null">
+        combination_name1 = #{combinationName1},
+      </if>
+      <if test="combinationPhone1 != null">
+        combination_phone1 = #{combinationPhone1},
+      </if>
+      <if test="combinationIdnum1 != null">
+        combination_idnum1 = #{combinationIdnum1},
+      </if>
+      <if test="combinationName2 != null">
+        combination_name2 = #{combinationName2},
+      </if>
+      <if test="combinationPhone2 != null">
+        combination_phone2 = #{combinationPhone2},
+      </if>
+      <if test="combinationIdnum2 != null">
+        combination_idnum2 = #{combinationIdnum2},
+      </if>
+
+    </set>
+    where finance_id = #{financeId}
+  </update>
+  <update id="updateIntentionByName" parameterType="com.qst.crop.entity.Intention">
+    UPDATE tb_financing_intention set
+        real_name = #{realName},
+        amount = #{amount},
+        application = #{application},
+        item = #{item},
+        repayment_period = #{repaymentPeriod},
+        address = #{address},
+        area = #{area},
+        phone = #{phone},
+        update_time = #{updateTime}
+    WHERE user_name = #{userName}
+  </update>
+  <update id="AuthorizationtoUser">
+    UPDATE tb_user SET authorization = #{name} WHERE user_name = #{userName}
+  </update>
+</mapper>
+<!--        UPDATE tb_financing_intention-->
+<!--<set>-->
+<!--<if test="amount != null">-->
+<!--  amount = #{amount,jdbcType=INTEGER},-->
+<!--</if>-->
+<!--<if test="application != null">-->
+<!--  application = #{application,jdbcType=VARCHAR},-->
+<!--</if>-->
+<!--<if test="item != null">-->
+<!--  item = #{item,jdbcType=VARCHAR},-->
+<!--</if>-->
+<!--<if test="repaymentPeriod != null">-->
+<!--  repayment_period = #{repaymentPeriod,jdbcType=INTEGER}-->
+<!--</if>-->
+<!--<if test="address != null">-->
+<!--  address = #{address,jdbcType=VARCHAR}-->
+<!--</if>-->
+<!--</set>-->
+<!--        WHERE user_name = #{userName,jdbcType=VARCHAR}-->

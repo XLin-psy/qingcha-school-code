@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qst.crop.dao.IOTDeviceMessageDao">
+
+    <select id="getByCode" resultType="com.qst.crop.entity.IOTDeviceMessage">
+        SELECT
+        iot_device_message.id,
+        iot_device_message.`code`,
+        iot_device_message.from_user,
+        iot_device_message.IAMEndpoint,
+        iot_device_message.IOTDAEndpoint,
+        iot_device_message.IAMUserName,
+        iot_device_message.IAMPassword,
+        iot_device_message.IAMDoaminId,
+        iot_device_message.region,
+        iot_device_message.commandName,
+        iot_device_message.productId,
+        iot_device_message.deviceId
+        FROM
+        iot_device_message
+        where iot_device_message.`code` = #{code}
+    </select>
+    <update id="setUser" parameterType="java.lang.String">
+        update iot_device_message SET from_user=#{fromUser} WHERE code=#{code}
+    </update>
+</mapper>

@@ -1,0 +1,15 @@
+下载并安装 Node.js
+安装配置，自己去csdn找教程
+可以配置一个淘宝源，记住用set不是get（记不清了两个混着用）
+检查是否成功安装
+node -v
+npm -v
+用cmd或者直接idea终端：
+cd frontend
+安装依赖：
+npm install
+启动开发服务器：
+npm run serve
+启动springboot（先启动springboot也没问题）
+
+

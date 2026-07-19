@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: service-consumer
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+server:
+  port: 8082
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: full
+logging:
+  level:
+    org.springframework.cloud.openfeign: debug
+    com.example.consumer.client.ProviderFeignClient: debug
+  file:
+    name: logs/feign.log

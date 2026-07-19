@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑培训课程</title>
+</head>
+<body>
+    <h1>编辑培训课程</h1>
+    <form th:action="@{/training/save}" th:object="${course}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div>
+            <label>技能名称:</label>
+            <input type="text" th:field="*{skillName}" required>
+        </div>
+        <div>
+            <label>内容:</label>
+            <textarea th:field="*{content}" required></textarea>
+        </div>
+        <div>
+            <label>开始时间:</label>
+            <input type="datetime-local" th:field="*{startTime}" required>
+        </div>
+        <div>
+            <label>结束时间:</label>
+            <input type="datetime-local" th:field="*{endTime}" required>
+        </div>
+        <button type="submit">保存</button>
+    </form>
+    <a th:href="@{/training}">返回列表</a>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>首页</title>
+    <style type="text/css">
+        .errorInput {
+            border-color: red;
+        }
+
+        .hideSpan {
+            display: none;
+        }
+
+        .erroMsgSpan {
+            color: red;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div>编辑功能
+    <form id="editForm" method="post">
+        <input type="hidden" id="editProductId" name="id" value=""/>
+        <div style="margin-bottom: 10px;">
+            <span style="margin-right: 10px;"><strong>商品名</strong></span>
+            <input type="text" id="editProductName" name="pName" value=""/>
+        </div>
+        <input id="editSaveBtn" type="button" value="保存"/>&nbsp;
+    </form>
+</div>
+<hr/>
+<div>新增功能
+    <form id="addForm" method="post">
+        <div style="margin-bottom: 10px;">
+            <span style="margin-right: 10px;"><strong>商品名</strong></span>
+            <input type="text" id="addProductName" name="pName" value=""/>
+            <span class="erroMsgSpan hideSpan">xxx</span>
+        </div>
+        <input id="addSaveBtn" type="button" value="新增"/>&nbsp;
+    </form>
+</div>
+<hr/>
+<div style="margin-bottom: 5px;">
+    <input type="text" id="searchTxt" name="queryValue" value="" style="width: 50px;"/>&nbsp;
+    <input id="searchBtn" type="button" value="查询"/>&nbsp;
+</div>
+<table border="2">
+    <thead>
+    <tr>
+        <th>SEQ</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Opr</th>
+    </tr>
+    </thead>
+    <tbody id="gridBody">
+    </tbody>
+</table>
+<div id="pager">
+</div>
+</body>
+<script src="js/jquery-3.2.1.min.js"></script>
+<script type="text/javascript">
+    // 设置当前页默认值为1
+    var $cp = 1;
+
+    var editPerProduct = function (id) {
+        var toData = {
+            "id": id
+        };
+        $.ajax({
+            url: "productController/editProduct",
+            dataType: "json",
+            data: toData,
+            success: function (data) {
+                $("#editProductId").val(data.id);
+                $("#editProductName").val(data.pName);
+            }
+        });
+    };
+
+    var editSaveProduct = function () {
+        var id = $("#editProductId").val();
+        var pName = $("#editProductName").val();
+        var toData = {
+            "id": id,
+            "pName": pName
+        };
+
+        if (id == "") {
+            alert("请选择数据编辑");
+            return;
+        }
+        if (confirm("确认要编辑该数据吗？")) {
+            $.ajax({
+                url: "productController/updateProduct",
+                async: false,
+                dataType: "json",
+                data: toData,
+                type: "post",
+                success: function (data) {
+                    if (data == 1) {
+                        alert("编辑成功");
+                        initData($cp);
+                    }
+                }
+            });
+        }
+    };
+
+    var addSaveProduct = function () {
+        var pName = $("#addProductName").val();
+
+        var flag = true;
+
+        if (pName == "") {
+            $("#addProductName").addClass("errorInput");
+            $("#addProductName").next().html("商品名不能为空").show();
+            flag = false;
+        } else {
+            $("#addProductName").removeClass("errorInput");
+            $("#addProductName").next().hide();
+        }
+
+        // 若验证有误，下面代码就没必要执行
+        if (flag == false) return;
+
+        var toData = {
+            "pName": pName
+        };
+
+        if (confirm("确认要新增该数据吗？")) {
+            $.ajax({
+                url: "productController/addProduct",
+                dataType: "json",
+                data: toData,
+                type: "post",
+                success: function (data) {
+                    if (data == 1) {
+                        alert("新增成功");
+                        $("#addProductName").val("");
+                        initData($cp);
+                    }
+                }
+            });
+        }
+    };
+
+    var delProduct = function (id) {
+        var toData = {
+            "id": id
+        };
+        if (confirm("确认要删除该数据吗？")) {
+            $.ajax({
+                url: "productController/deleteProduct",
+                dataType: "json",
+                data: toData,
+                success: function (data) {
+                    if (data == 1) {
+                        alert("删除成功");
+                        initData($cp);
+                    }
+                }
+            });
+        }
+    };
+
+    // 页面初始化
+    // currentPage 表示当前页
+    var initData = function (currentPage) {
+        // 获取搜索框内容
+        var queryValue = $("#searchTxt").val();
+        // 设置传入数据对象
+        var cp = {
+            start: currentPage,
+            queryValue: queryValue
+        };
+        $cp = currentPage;
+        $.ajax({
+            url: "productController/listProduct",
+            dataType: "json",
+            data: cp,
+            success: function (data) {
+                // 重置gridBody中内容
+                $("#gridBody").empty();
+                for (var i = 0; i < data.list.length; i++) {
+                    var productInfo = data.list[i];
+                    $("#gridBody").append("<tr><td>" + (i + 1) + "</td><td>" + productInfo.id + "</td><td>" + productInfo.pName + "</td><td><a href='javascript:delProduct(" + productInfo.id + ")'>删除</a> <a href='javascript:editPerProduct(" + productInfo.id + ")'>编辑</a></td></tr>");
+                }
+
+                if (data.list.length < data.pageSize) {
+                    for (var i = 0; i < data.pageSize - data.list.length; i++) {
+                        $("#gridBody").append("<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>");
+                    }
+                }
+
+                var pageNum = "";
+
+                for (var i = 1; i <= data.pages; i++) {
+                    if (i == currentPage) {
+                        pageNum += i + "&nbsp;";
+                    } else {
+                        pageNum += "<a href='javascript:initData(" + i + ")'>" + i + "</a>" + "&nbsp;";
+                    }
+
+                }
+
+                $("#pager").html("共" + data.total + "条记录&nbsp;共" + data.pages + "页&nbsp;" + pageNum);
+            }
+        });
+    };
+
+    $(function () {
+        // 初始化数据，1代码第一页
+        initData(1);
+        // 编辑
+        $("#editSaveBtn").click(function () {
+            editSaveProduct();
+        });
+        // 新增
+        $("#addSaveBtn").click(function () {
+            addSaveProduct();
+        });
+        // 搜索
+        $("#searchBtn").click(function () {
+            initData(1);
+        });
+
+        // 绑定回车事件
+        $('#searchTxt').on('keypress', function (event) {
+            if (event.keyCode == 13) {
+                initData(1);
+            }
+        });
+    })
+</script>
+</html>

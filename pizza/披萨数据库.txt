@@ -1,0 +1,203 @@
+*SELECT * FROM `restaurant_chain`
+
+DROP TABLE IF EXISTS `pizza_chain`;
+CREATE TABLE `pizza_chain` (
+  `id` varchar(16) NOT NULL COMMENT '餐厅号',
+  `type` varchar(16) DEFAULT NULL COMMENT '店面类型',
+  `address` varchar(16) DEFAULT NULL COMMENT '位置',
+  `status` varchar(16) DEFAULT NULL COMMENT '状态',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_table` */
+
+insert  into `pizza_chain`(`id`,`address`,`type`,`status`) values 
+('1号餐厅','泉山区','连锁店','未下单'),
+('2号餐厅','铜山区','连锁店','未下单'),
+('3号餐厅','泉山区','连锁店','未下单'),
+('4号餐厅','云龙区','连锁店','未下单'),
+('5号餐厅','鼓楼区','总店','未下单'),
+('6号餐厅','泉山区','连锁店','未下单'),
+('7号餐厅','云龙区','连锁店','未下单'),
+('8号餐厅','鼓楼区','连锁店','未下单'),
+('9号餐厅','云龙区','连锁店','未下单');
+
+
+
+
+
+DROP TABLE IF EXISTS `restaurant_category`;
+
+CREATE TABLE `pizza_category` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `name` varchar(16) DEFAULT NULL COMMENT '名称',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_category` */
+
+insert  into `pizza_category`(`id`,`name`) values 
+(1,'披萨'),
+(2,'意面'),
+(3,'小料'),
+(4,'饮料'),
+(5,'炸物'),
+(6,'汉堡');
+
+
+DROP TABLE IF EXISTS `pizza_dish`;
+
+CREATE TABLE `pizza_dish` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `name` varchar(16) DEFAULT NULL COMMENT '菜名',
+  `price` double(10,2) DEFAULT NULL COMMENT '价格',
+  `category_id` int(11) DEFAULT NULL COMMENT '分类id',
+  `category_name` varchar(16) DEFAULT NULL COMMENT '分类名',
+  `info` varchar(50) DEFAULT NULL COMMENT '介绍',
+  `status` varchar(16) DEFAULT NULL COMMENT '状态',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_dish` */
+
+insert  into `pizza_dish`(`id`,`name`,`price`,`category_id`,`category_name`,`info`,`status`) values 
+(1,'奥尔良烤鸡肉披萨',22.00,1,'披萨','','上架'),
+(2,'夏威夷披萨',19.90,1,'披萨','','上架'),
+(3,'榴莲披萨',24.90,1,'披萨','','上架'),
+(16,'香脆牛蛙披萨',24.90,1,'披萨','鼓楼区总店特产，其余暂不支持','上架'),
+(4,'炸鸡翅',9.90,5,'炸物','','上架'),
+(5,'炸鸡腿',9.00,5,'炸物','','上架'),
+(6,'可乐',2.90,4,'饮料','','上架'),
+(7,'雪碧',2.00,4,'饮料','','上架'),
+(8,'橙汁',2.90,4,'饮料','','上架'),
+(9,'鸡肉芝士意面',19.90,2,'意面','','上架'),
+(10,'牛肉芝士意面',19.90,2,'意面','','上架'),
+(11,'芝士',9.90,3,'小料','','上架'),
+(12,'鸡肉',9.90,3,'小料','','上架'),
+(13,'蘑菇',2.90,3,'小料','','上架'),
+(14,'奥尔良鸡腿汉堡',7.90,6,'汉堡','','上架'),
+(15,'深海鳕鱼堡',20.90,6,'汉堡','','上架');
+
+DROP TABLE IF EXISTS `restaurant_item`;
+
+
+CREATE TABLE `pizza_item` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `dish` varchar(16) DEFAULT NULL COMMENT '菜品',
+  `price` double(10,2) DEFAULT NULL COMMENT '单价',
+  `num` int(11) DEFAULT NULL COMMENT '数量',
+  `amount` double(10,2) DEFAULT NULL COMMENT '总价',
+  `order_id` int(11) DEFAULT NULL COMMENT '订单',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_item` */
+
+insert  into `pizza_item`(`id`,`dish`,`price`,`num`,`amount`,`order_id`) values 
+(1,'奥尔良烤鸡肉披萨',22.00,1,22.00,2),
+(2,'夏威夷披萨',19.90,1,19.90,1),
+(3,'榴莲披萨',24.90,1,24.90,1),
+(4,'炸鸡翅',9.90,5,49.50,1),
+(5,'炸鸡腿',9.00,5,45,2),
+(6,'可乐',2.90,5,14.50,1),
+(7,'雪碧',2.00,4,8.00,2),
+(8,'鸡肉芝士意面',19.90,1,19.90,2),
+(14,'奥尔良鸡腿汉堡',7.90,1,7.90,2),
+(15,'深海鳕鱼堡',20.90,1,20.90,2);
+
+DROP TABLE IF EXISTS `restaurant_admin`;
+
+CREATE TABLE `pizza_admin` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(32) DEFAULT NULL COMMENT '用户名',
+  `password` varchar(32) DEFAULT NULL COMMENT '密码',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_admin` */
+
+insert  into `pizza_admin`(`id`,`username`,`password`) values 
+(1,'admin','111'),
+(2,'hdz666','666'),
+(3,'aaa','aaa');
+
+
+
+DROP TABLE IF EXISTS `pizza_customer`;
+
+CREATE TABLE `pizza_customer` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `mobile` varchar(16) DEFAULT NULL COMMENT '手机号',
+  `name` varchar(16) DEFAULT NULL COMMENT '姓名',
+  `balance` double(10,2) DEFAULT NULL COMMENT '余额',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_customer` */
+
+insert  into `pizza_customer`(`id`,`mobile`,`name`,`balance`) values 
+(1,'电话1','化德志',20000.00),
+(2,'电话2','吴越',20000.00);
+
+
+
+DROP TABLE IF EXISTS `pizza_order`;
+
+CREATE TABLE `pizza_order` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `chain_id` varchar(16) DEFAULT NULL COMMENT '桌号',
+  `created_time` varchar(20) DEFAULT NULL COMMENT '时间',
+  `amount` double(10,2) DEFAULT NULL COMMENT '金额',
+  `status` varchar(16) DEFAULT NULL COMMENT '状态',
+  `remark` varchar(50) DEFAULT NULL COMMENT '备注',
+  `coupon` double(10,2) DEFAULT NULL COMMENT '优惠',
+  `customer` varchar(16) DEFAULT NULL COMMENT '会员信息',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_order` */
+
+insert  into `pizza_order`(`id`,`chain_id`,`created_time`,`amount`,`status`,`remark`,`coupon`,`customer`) values 
+(1,'连锁店','2024-08-23 18:10:28',120.70,'已结账','',0.70,'电话1'),
+(2,'总店','2024-08-23 18:13:47',83.80,'未结账','',0.00,NULL);
+
+
+
+DROP TABLE IF EXISTS `restaurant_record`;
+
+CREATE TABLE `pizza_record` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `mobile` varchar(16) DEFAULT NULL COMMENT '手机号',
+  `created_time` varchar(20) DEFAULT NULL COMMENT '时间',
+  `amount` double(10,2) DEFAULT NULL COMMENT '交易金额',
+  `balance` double(10,2) DEFAULT NULL COMMENT '余额',
+  `detail` varchar(20) DEFAULT NULL COMMENT '交易内容',
+  `remark` varchar(20) DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_record` */
+
+insert  into `pizza_record`(`id`,`mobile`,`created_time`,`amount`,`balance`,`detail`,`remark`) values 
+(1,'电话1','2024-12-23 18:17:51',20000.00,20000.00,'充值',''),
+(2,'电话2','2024-12-23 18:18:24',20000.00,20000.00,'消费','1');
+
+
+
+DROP TABLE IF EXISTS `restaurant_user`;
+
+CREATE TABLE `pizza_user` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(32) DEFAULT NULL COMMENT '用户名',
+  `password` varchar(32) DEFAULT NULL COMMENT '密码',
+  `name` varchar(32) DEFAULT NULL COMMENT '姓名',
+  `gender` varchar(32) DEFAULT NULL COMMENT '性别',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+
+/*Data for the table `restaurant_user` */
+
+insert  into `pizza_user`(`id`,`username`,`password`,`name`,`gender`) values 
+(1,'hdz','aaa','hdz','男'),
+(2,'wy','aaa','wy','男'),
+(4,'lzw','aaa','lzw','男');

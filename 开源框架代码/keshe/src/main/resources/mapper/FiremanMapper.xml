@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.keshe.dao.FiremanDao">
+
+    <!-- 查询所有消防员 -->
+    <select id="selectAllFiremen" resultType="com.example.keshe.entity.Fireman">
+        SELECT * FROM firemen
+    </select>
+
+    <!-- 分页查询 -->
+    <select id="selectFiremenByPage" resultType="com.example.keshe.entity.Fireman">
+        SELECT * FROM firemen
+        <where>
+            <if test="search != null and search != ''">
+                name LIKE CONCAT('%', #{search}, '%') OR
+                gender LIKE CONCAT('%', #{search}, '%')
+            </if>
+        </where>
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <!-- 获取总数 -->
+    <select id="selectTotalCount" resultType="int">
+        SELECT COUNT(*) FROM firemen
+        <where>
+            <if test="search != null and search != ''">
+                name LIKE CONCAT('%', #{search}, '%') OR
+                gender LIKE CONCAT('%', #{search}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="selectFiremanById" resultType="com.example.keshe.entity.Fireman">
+        SELECT * FROM firemen WHERE id = #{id}
+    </select>
+
+    <!-- 新增消防员 -->
+    <insert id="insertFireman" parameterType="com.example.keshe.entity.Fireman"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO firemen (name, photo, gender, create_time, update_time)
+        VALUES (#{name}, #{photo}, #{gender}, NOW(), NOW())
+    </insert>
+
+    <!-- 更新消防员 -->
+    <update id="updateFireman" parameterType="com.example.keshe.entity.Fireman">
+        UPDATE firemen
+        SET name = #{name},
+            photo = #{photo},
+            gender = #{gender},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除消防员 -->
+    <delete id="deleteFireman">
+        DELETE FROM firemen WHERE id = #{id}
+    </delete>
+
+    <!-- 批量删除 -->
+    <delete id="batchDeleteFiremen">
+        DELETE FROM firemen WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 模糊查询 -->
+    <select id="searchFiremen" resultType="com.example.keshe.entity.Fireman">
+        SELECT * FROM firemen
+        WHERE name LIKE CONCAT('%', #{keyword}, '%') OR
+            gender LIKE CONCAT('%', #{keyword}, '%')
+    </select>
+
+</mapper>

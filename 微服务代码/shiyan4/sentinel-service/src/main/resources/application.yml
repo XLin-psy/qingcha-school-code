@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: sentinel-service
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      eager: true
+      web-context-unify: false
+
+server:
+  port: 8081
+
+feign:
+  sentinel:
+    enabled: true
+    spring:
+      cloud:
+        sentinel:
+          transport:
+            dashboard=127:
+              0:
+                0:
+                  1:8080:

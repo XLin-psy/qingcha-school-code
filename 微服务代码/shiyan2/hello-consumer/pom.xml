@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.qst</groupId>
+        <artifactId>shiyan2</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.qst</groupId>
+    <artifactId>hello-consumer</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>hello-consumer</name>
+    <description>hello-consumer</description>
+    <dependencies>
+        <!-- Spring Boot Web 核心依赖：提供MVC、嵌入式Tomcat等Web开发基础支持 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- 应用监控组件：提供健康检查、指标收集等运维能力 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <!-- Spring Cloud 基础依赖：提供云原生应用开发基础能力 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter</artifactId>
+        </dependency>
+        <!-- 客户端负载均衡器：替代Netflix Ribbon的新一代负载均衡方案 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+        <!-- 声明式HTTP客户端：通过接口注解方式简化服务调用 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <!-- 阿里巴巴Nacos服务发现：用于服务注册与发现 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>
+                spring-cloud-starter-alibaba-nacos-discovery
+            </artifactId>
+            <!-- 排除Ribbon依赖：明确使用Spring Cloud LoadBalancer -->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.cloud</groupId>
+                    <artifactId>spring-cloud-starter-netflix-ribbon</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- 测试支持：包含JUnit测试框架 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope><!-- 仅在测试阶段生效 -->
+        </dependency>
+    </dependencies>
+
+</project>

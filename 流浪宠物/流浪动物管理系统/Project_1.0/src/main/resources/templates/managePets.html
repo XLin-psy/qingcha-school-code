@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>动物管理页面</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+    <script th:src="@{/webjars/bootstrap/4.5.2/js/bootstrap.min.js}" type="text/javascript" charset="utf-8"></script>
+    <script th:src="@{/asserts/js/sidebar.js}"></script>
+    <script th:src="@{/asserts/js/managePets.js}"></script>
+
+    <link th:href="@{/asserts/css/managePets.css}" rel="stylesheet">
+    <link th:href="@{/asserts/css/adminPage.css}" rel="stylesheet" type="text/css" media="all" />
+
+
+    <style>
+        .adminBtn{
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0);
+        background-image: url("[[@{/}]]asserts/img/button.jpg");
+        /*background-image: url(../asserts/img/button.jpg);*/
+        background-repeat: no-repeat;
+        background-size: 100%;
+        border: 0;
+        outline: none;
+        position: absolute;
+        top: 20px;
+        left: 10px;
+        transition: all 0.5s;
+        cursor: pointer;
+
+     }
+        .pageshow{
+            position: static;
+            margin-left: 30px;
+            bottom: 50px;
+        }
+        .animalPhoto{
+            width: 80px;
+            height: 80px;
+        }
+        td{
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper" style="left:0;">
+        <!--引入公共侧边栏-->
+        <div th:replace="~{adminCommonPage::commonSidebar}"></div>
+        <!--引入按钮-->
+        <button th:replace="~{adminCommonPage::commonBtn}"></button>
+        <!-- 内容区域 -->
+        <div class="banner">
+            <div class="box">
+                <div class="title">已注册的动物</div>
+                <div class="content">
+                    <table id="tb" class="table">
+                        <thead>
+                        <tr>
+                            <th>动物名</th>
+                            <th>上报者</th>
+                            <th>种类</th>
+                            <th>状态</th>
+                            <th>性别</th>
+                            <th>发现时间</th>
+                            <th>活动地点</th>
+                            <th>领养条件</th>
+                            <th>特征描述</th>
+                            <th>照片</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody id="show_tbody">
+                        <tr th:each="i:${arrayList}" th:if="${animals.get(currentPage+i)!=null}">
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getAnimalName()}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getUser().getUsername()}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getVarieties().getName()}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getState()==0?'未领养':'已领养'}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getSex()==0?'雌性':'雄性'}"></td>
+                            <td style="vertical-align: middle" th:text="${#dates.format(animals.get(currentPage+i).getFindDate(),'yyyy-MM-dd')}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getActivity()}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getconditions()}"></td>
+                            <td style="vertical-align: middle" th:text="${animals.get(currentPage+i).getDescribe()}"></td>
+                            <td style="vertical-align: middle">
+                                <img  class="animalPhoto" th:src="@{${fileName.get(animals.get(currentPage+i).getAnimalID())}}" alt="动物照片">
+                            </td>
+                            <td style="vertical-align: middle" >
+                                <a th:href="@{/toEditAnimalPage(animalId=${animals.get(currentPage+i).getAnimalID()})}" class="edit" >编辑</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <a  class="pageshow" th:each="i:${list}" th:href="@{/toManagePetsPage(currentPage=${i})}">[[${i}]]</a><br>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

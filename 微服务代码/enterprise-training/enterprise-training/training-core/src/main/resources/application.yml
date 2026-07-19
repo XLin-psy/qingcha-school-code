@@ -1,0 +1,33 @@
+# 服务器配置
+server:
+  port: 8081  # 服务端口号
+
+# Spring应用配置
+spring:
+  application:
+    name: training-core  # 应用名称(服务注册使用)
+  
+  # Nacos服务发现配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848  # Nacos服务器地址
+
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/training_db?useSSL=false&serverTimezone=UTC  # 数据库连接URL
+    username: root  # 数据库用户名
+    password: 123456  # 数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver  # JDBC驱动类
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update  # 自动更新数据库表结构
+    show-sql: true  # 显示执行的SQL语句
+    properties:
+      hibernate:
+        format_sql: true  # 格式化SQL输出
+        use_sql_comments: true  # 在SQL中包含注释
+    initialization-mode: never  # 不自动初始化数据库
+  

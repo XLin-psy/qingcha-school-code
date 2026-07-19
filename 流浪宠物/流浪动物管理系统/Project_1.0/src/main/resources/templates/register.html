@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>用户注册表单</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<link th:href="@{/asserts/css/style.css}" rel="stylesheet" type="text/css" media="all" />
+
+	<script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+	<style>
+		body{
+			background: url("[[@{/}]]asserts/img/registerbk.jpg");
+			background-size: 100%;
+		}
+		.signin-form {
+			background: url("[[@{/}]]asserts/img/banner.jpg") no-repeat 0px 0px;
+			background-size: cover;
+		}
+	</style>
+</head>
+<body>
+	<h1 style="color: cadetblue">欢迎注册本系统</h1>
+	<h3 style="color: chartreuse" align="center" th:text="${reg_msg}" th:if="${not #strings.isEmpty(reg_msg)}"></h3>
+	<!-- main -->
+	<div class="main">
+		<div class="agile" align="center">
+			<div class="signin-form profile">
+				<h3>注册</h3>
+				<div class="login-form">
+					<form action="register" method="post">
+						<input type="text" class="account_input" name="account" placeholder="账号" required>
+						<p class="account_error"></p>
+
+						<input type="text" name="username" placeholder="姓名" required>
+						<input type="password" class="password_01" name="password_01" placeholder="密码" required>
+						<input type="password" class="password_02" name="password_02" placeholder="确认密码" required>
+						<p class="password_tip"></p>
+
+						<input type="submit" value="注册"><br/><br/>
+
+						<a th:href="returnLogin">返回登录</a>
+					</form>
+				</div>
+
+			</div>
+		</div>
+	</div>
+<!--	检测账户是否可用-->
+	<script>
+		$(function () {
+			$(".account_input").blur(function () {
+				var accountStr=$(".account_input").val();
+				$.ajax({
+					url:'/checkAccount',
+					type:'post',
+					data:'account='+accountStr,
+					dataType:'json',
+					async:true,
+					success:function (data){
+						// console.log(data[0].account_msg)
+						if(data[0].account_msg=="账号合法")
+						{
+							var html="<p class=\"account_error\" style=\"display:inline;color: green\">账号合法</p>";
+							$(".account_error").replaceWith(html)
+						}else {
+							var html="<p class=\"account_error\" style=\"display:inline;color: red\">账号非法</p>";
+							$(".account_error").replaceWith(html)
+						}
+
+
+					}
+				})
+			});
+		});
+	</script>
+	<script>
+		$(function () {
+			$(".password_02").blur(function () {
+				var password_01=$(".password_01").val();
+				var password_02=$(".password_02").val();
+				if(password_01!=password_02) {
+					var html_2="<p class=\"password_tip\" style=\"display:inline;color: red\">两次密码不一致</p>";
+					$(".password_tip").replaceWith(html_2)
+				}
+				else {
+					var html_2="<p class=\"password_tip\"></p>";
+					$(".password_tip").replaceWith(html_2)
+				}
+
+			})
+		})
+	</script>
+</body>
+</html>

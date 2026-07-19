@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>领养审核页面</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+    <script th:src="@{/webjars/bootstrap/4.5.2/js/bootstrap.min.js}" type="text/javascript" charset="utf-8"></script>
+    <script th:src="@{/asserts/js/sidebar.js}"></script>
+    <script th:src="@{/asserts/js/managePets.js}"></script>
+
+    <link th:href="@{/asserts/css/managePets.css}" rel="stylesheet">
+    <link th:href="@{/asserts/css/adminPage.css}" rel="stylesheet" type="text/css" media="all" />
+
+    <style>
+        .adminBtn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+
+        }
+        .pageshow{
+            position: static;
+            margin-left: 30px;
+            bottom: 50px;
+        }
+        .animalPhoto{
+            width: 80px;
+            height: 80px;
+        }
+        td{
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper" style="left:0;">
+    <!--引入公共侧边栏-->
+    <div th:replace="~{adminCommonPage::commonSidebar}"></div>
+
+    <!--引入按钮-->
+    <button th:replace="~{adminCommonPage::commonBtn}"></button>
+    <!-- 内容区域 -->
+
+    <div class="banner">
+        <div class="box">
+            <div class="title" style="color: #5b4099">所有申请者信息</div>
+            <div class="content">
+                <table id="tb" class="table">
+                    <thead>
+                    <tr>
+                        <th>申请者</th>
+                        <th>申请者性别</th>
+                        <th>申请者地址</th>
+                        <th>联系方式</th>
+                        <th>领养经历</th>
+                        <th>动物名</th>
+                        <th>动物类别</th>
+                        <th>领养条件</th>
+                        <th>动物照片</th>
+                        <th>操作</th>
+                    </tr>
+                    </tr>
+                    </thead>
+                    <tbody id="show_tbody">
+                    <tr th:each="a:${adoptRelationshipList}">
+                        <td style="vertical-align: middle" th:text="${a.getUser().getUsername()}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getUser().getSex()==1?'男':'女'}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getUser().getAddress()}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getUser().getTelephone()}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getUser().getExperience()==1?'有领养经历':'无领养经历'}">测试</td>
+                        <td style="vertical-align: middle" th:text="${a.getAnimal().getAnimalName()}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getAnimal().getVarieties().getName()}"></td>
+                        <td style="vertical-align: middle" th:text="${a.getAnimal().getconditions()}"></td>
+                        <td style="vertical-align: middle">
+                            <img  class="animalPhoto" th:src="@{${fileName.get(a.getAnimal().getAnimalID())}}" alt="动物照片">
+                        </td>
+
+                        <td style="vertical-align: middle" >
+                            <a th:href="@{/agreeToAdopt(userId=${a.getUser().getUserid()},animalId=${a.getAnimal().getAnimalID()})}" class="edit" >同意</a>
+                            <a th:href="@{/refuseToAdopt(userId=${a.getUser().getUserid()},animalId=${a.getAnimal().getAnimalID()})}" class="del">拒绝</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+         <a  class="pageshow" th:each="i:${integerArrayList}" th:href="@{/toReviewApplicationPage(currentPage=${i})}" th:if="${i}!=0">[[${i}]]</a><br>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

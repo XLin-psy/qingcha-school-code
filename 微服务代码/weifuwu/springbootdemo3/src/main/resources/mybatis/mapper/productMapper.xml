@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.example.springbootdemo3.mapper.ProductMapper">
+    <select id="findAll" parameterType="String" resultType="Product">
+        SELECT * FROM product
+        <where>
+            <if test="pName !=null and pName!=''">
+                p_name like concat('%',#{pName},'%')
+            </if>
+        </where>
+    </select>
+    <insert id="addProduct" parameterType="Product">
+        INSERT INTO product(p_name) VALUES(#{pName})
+    </insert>
+    <delete id="delete" parameterType="int">
+        DELETE FROM product WHERE id=#{id}
+    </delete>
+    <select id="findProductById" resultType="Product">
+        SELECT * FROM product WHERE id=#{id}
+    </select>
+    <update id="updateProduct" parameterType="Product">
+        UPDATE product SET p_name=#{pName} WHERE id=#{id}
+    </update>
+</mapper>

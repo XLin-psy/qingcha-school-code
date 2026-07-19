@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社团管理系统</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #343a40;
+            color: white;
+            position: fixed;
+            width: 250px;
+            padding-top: 20px;
+        }
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+            color: white;
+        }
+        .sidebar a.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .chart-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .logo-preview {
+            max-width: 80px;
+            max-height: 80px;
+        }
+        .sub-menu {
+            display: none;
+            margin-left: 20px;
+        }
+        .sub-menu a {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            display: block;
+            border-radius: 5px;
+        }
+        .sub-menu a:hover {
+            background-color: #495057;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- 侧边栏 -->
+<div class="sidebar">
+    <div class="text-center mb-4">
+        <h4>社团管理系统</h4>
+    </div>
+    <ul>
+        <li><a href="#" id="homeMenu">🏠 首页</a></li>
+        <li class="has-sub-menu">
+            <a href="#" id="mainFunctionsMenu">主要功能</a>
+            <ul class="sub-menu">
+                <li><a href="#" id="dashboardMenu">🎛️ 仪表盘</a></li>
+                <li><a href="#" id="clubManageMenu">👥 社团管理</a></li>
+                <li><a href="#" id="dataVisualMenu">📊 数据可视化</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<!-- 主内容区 - 首页内容 -->
+<div class="main-content" id="homeContent">
+    <h2>社团管理系统首页</h2>
+    <p>本系统主要提供以下功能：</p>
+    <ul>
+        <li>仪表盘：展示社团相关的统计信息，如社团总数、成员总数、社团类型数量等。</li>
+        <li>社团管理：支持对社团进行添加、编辑、删除、搜索以及批量删除等操作。</li>
+        <li>数据可视化：通过图表直观展示各风格社团的数量统计情况。</li>
+    </ul>
+</div>
+
+<!-- 主内容区 - 仪表盘内容 -->
+<div class="main-content" id="dashboardContent" style="display: none;">
+    <h2 class="mb-4">社团管理系统仪表盘</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">社团总数</h5>
+                    <h2 id="totalClubs" class="card-text">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">成员总数</h5>
+                    <h2 id="totalMembers" class="card-text">0</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">社团类型</h5>
+                    <h2 id="totalStyles" class="card-text">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 社团管理内容 -->
+<div class="main-content" id="clubManageContent" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>社团管理</h2>
+        <button class="btn btn-primary" id="addClubBtn">
+            <i class="bi bi-plus-circle"></i> 添加社团
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="searchInput" placeholder="搜索社团...">
+                        <button class="btn btn-outline-secondary" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-danger" id="batchDeleteBtn" disabled>
+                        <i class="bi bi-trash"></i> 批量删除
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                    <tr>
+                        <th width="5%">
+                            <input type="checkbox" id="selectAll">
+                        </th>
+                        <th width="5%">ID</th>
+                        <th width="15%">社团名称</th>
+                        <th width="15%">社团类型</th>
+                        <th width="20%">社团描述</th>
+                        <th width="10%">成员数量</th>
+                        <th width="15%">LOGO</th>
+                        <th width="15%">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="clubTableBody">
+                    <!-- 动态加载数据 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <!-- 分页导航 -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- 数据可视化内容 -->
+<div class="main-content" id="dataVisualContent" style="display: none;">
+    <h2 class="mb-4">数据可视化</h2>
+
+    <div class="chart-container">
+        <h4>各风格社团数量统计</h4>
+        <div id="barChart" style="width: 100%; height: 400px;"></div>
+        <div class="text-center mt-3">
+            <button class="btn btn-outline-primary" id="toggleChartBtn">
+                <i class="bi bi-arrow-left-right"></i> 切换图表方向
+            </button>
+            <button class="btn btn-outline-secondary" id="refreshChartBtn">
+                <i class="bi bi-arrow-clockwise"></i> 刷新数据
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 添加/编辑社团模态框 -->
+<div class="modal fade" id="clubModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">添加社团</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="clubForm">
+                    <input type="hidden" id="clubId">
+                    <div class="mb-3">
+                        <label for="clubName" class="form-label">社团名称</label>
+                        <input type="text" class="form-control" id="clubName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clubStyle" class="form-label">社团类型</label>
+                        <input type="text" class="form-control" id="clubStyle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clubDescription" class="form-label">社团描述</label>
+                        <textarea class="form-control" id="clubDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="memberCount" class="form-label">成员数量</label>
+                        <input type="number" class="form-control" id="memberCount" min="0">
+                    </div>
+                    <div class="mb-3">
+                        <label for="logoUpload" class="form-label">社团LOGO</label>
+                        <input type="file" class="form-control" id="logoUpload" accept="image/*">
+                        <div class="mt-2">
+                            <img id="logoPreview" class="logo-preview" style="display: none;">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="saveClubBtn">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript 库 -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+<!-- 自定义 JavaScript -->
+<script>
+    $(document).ready(function () {
+        // 全局变量
+        let currentPage = 1;
+        const pageSize = 10;
+        let isVerticalChart = true;
+        let selectedClubs = [];
+        const baseUrl = window.location.origin;
+
+        // 初始化页面
+        initDashboard();
+
+        // 菜单点击事件
+        $('#homeMenu').click(function (e) {
+            e.preventDefault();
+            showHomeContent();
+        });
+
+        $('#mainFunctionsMenu').click(function (e) {
+            e.preventDefault();
+            $('.sub-menu').toggle();
+        });
+
+        $('#dashboardMenu').click(function (e) {
+            e.preventDefault();
+            switchContent('dashboard');
+        });
+
+        $('#clubManageMenu').click(function (e) {
+            e.preventDefault();
+            switchContent('clubManage');
+            loadClubTable();
+        });
+
+        $('#dataVisualMenu').click(function (e) {
+            e.preventDefault();
+            switchContent('dataVisual');
+            initBarChart();
+        });
+
+        // 添加社团按钮
+        $('#addClubBtn').click(function () {
+            $('#modalTitle').text('添加社团');
+            $('#clubForm')[0].reset();
+            $('#logoPreview').hide();
+            $('#clubModal').modal('show');
+        });
+
+        // 保存社团
+        $('#saveClubBtn').click(function () {
+            saveClub();
+        });
+
+        // 文件上传预览
+        $('#logoUpload').change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#logoPreview').attr('src', e.target.result).show();
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 搜索按钮
+        $('#searchBtn').click(function () {
+            currentPage = 1;
+            loadClubTable();
+        });
+
+        // 批量删除按钮
+        $('#batchDeleteBtn').click(function () {
+            if (selectedClubs.length === 0) return;
+
+            if (confirm(`确定要删除选中的 ${selectedClubs.length} 个社团吗？`)) {
+                batchDeleteClubs();
+            }
+        });
+
+        // 全选/取消全选
+        $('#selectAll').change(function () {
+            const isChecked = $(this).prop('checked');
+            $('.club-checkbox').prop('checked', isChecked);
+            updateSelectedClubs();
+        });
+
+        // 切换图表方向
+        $('#toggleChartBtn').click(function () {
+            isVerticalChart =!isVerticalChart;
+            initBarChart();
+        });
+
+        // 刷新图表
+        $('#refreshChartBtn').click(function () {
+            initBarChart();
+        });
+
+        // 初始化仪表盘
+        function initDashboard() {
+            $.ajax({
+                url: '/api/clubs/list',
+                type: 'GET',
+                success: function (data) {
+                    if (data.code === 200) {
+                        const clubs = data.data;
+                        $('#totalClubs').text(clubs.length);
+
+                        let totalMembers = 0;
+                        const styles = new Set();
+
+                        clubs.forEach(club => {
+                            totalMembers += club.memberCount || 0;
+                            styles.add(club.style);
+                        });
+
+                        $('#totalMembers').text(totalMembers);
+                        $('#totalStyles').text(styles.size);
+                    }
+                }
+            });
+        }
+
+        // 加载社团表格
+        function loadClubTable() {
+            const search = $('#searchInput').val();
+
+            $.ajax({
+                url: `/api/clubs/page?pageNum=${currentPage}&pageSize=${pageSize}&search=${search}`,
+                type: 'GET',
+                success: function (response) {
+                    if (response.code === 200) {
+                        const pageResult = response.data;
+                        renderClubTable(pageResult.list);
+                        renderPagination(pageResult.total, pageResult.pageNum, pageResult.pageSize);
+                    }
+                }
+            });
+        }
+
+        // 渲染社团表格
+        function renderClubTable(clubs) {
+            const $tbody = $('#clubTableBody');
+            $tbody.empty();
+
+            if (clubs.length === 0) {
+                $tbody.append('<tr><td colspan="8" class="text-center">暂无数据</td></tr>');
+                return;
+            }
+
+            clubs.forEach(club => {
+                const timestamp = new Date().getTime();
+                const logoHtml = club.logoPath
+                    ? `<img src="${baseUrl}/uploads/${club.logoPath}?t=${timestamp}" class="logo-preview">`
+                    : '无';
+
+                const row = `
+                        <tr>
+                            <td><input type="checkbox" class="club-checkbox" value="${club.id}"></td>
+                            <td>${club.id}</td>
+                            <td>${club.name}</td>
+                            <td>${club.style}</td>
+                            <td>${club.description || '无'}</td>
+                            <td>${club.memberCount || 0}</td>
+                            <td>${logoHtml}</td>
+                            <td>
+                                                              <button class="btn btn-sm btn-outline-primary edit-btn" data-id="${club.id}">
+                                    <i class="bi bi-pencil"></i> 编辑
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${club.id}">
+                                    <i class="bi bi-trash"></i> 删除
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                $tbody.append(row);
+            });
+
+            // 绑定编辑按钮事件
+            $('.edit-btn').click(function() {
+                const clubId = $(this).data('id');
+                editClub(clubId);
+            });
+
+            // 绑定删除按钮事件
+            $('.delete-btn').click(function() {
+                const clubId = $(this).data('id');
+                deleteClub(clubId);
+            });
+
+            // 绑定复选框事件
+            $('.club-checkbox').change(function() {
+                updateSelectedClubs();
+            });
+        }
+
+        // 渲染分页
+        function renderPagination(total, pageNum, pageSize) {
+            const $pagination = $('#pagination');
+            $pagination.empty();
+
+            const totalPages = Math.ceil(total / pageSize);
+
+            // 上一页按钮
+            const prevDisabled = pageNum <= 1? 'disabled' : '';
+            $pagination.append(`
+                    <li class="page-item ${prevDisabled}">
+                        <a class="page-link" href="#" aria-label="Previous" id="prevPage">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                `);
+
+            // 页码按钮
+            const startPage = Math.max(1, pageNum - 2);
+            const endPage = Math.min(totalPages, pageNum + 2);
+
+            for (let i = startPage; i <= endPage; i++) {
+                const active = i === pageNum? 'active' : '';
+                $pagination.append(`
+                        <li class="page-item ${active}">
+                            <a class="page-link" href="#" data-page="${i}">${i}</a>
+                        </li>
+                    `);
+            }
+
+            // 下一页按钮
+            const nextDisabled = pageNum >= totalPages? 'disabled' : '';
+            $pagination.append(`
+                    <li class="page-item ${nextDisabled}">
+                        <a class="page-link" href="#" aria-label="Next" id="nextPage">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                `);
+
+            // 绑定分页事件
+            $('.page-link[data-page]').click(function(e) {
+                e.preventDefault();
+                currentPage = parseInt($(this).data('page'));
+                loadClubTable();
+            });
+
+            $('#prevPage').click(function(e) {
+                e.preventDefault();
+                if (pageNum > 1) {
+                    currentPage = pageNum - 1;
+                    loadClubTable();
+                }
+            });
+
+            $('#nextPage').click(function(e) {
+                e.preventDefault();
+                if (pageNum < totalPages) {
+                    currentPage = pageNum + 1;
+                    loadClubTable();
+                }
+            });
+        }
+
+        // 编辑社团
+        function editClub(clubId) {
+            $.ajax({
+                url: `/api/clubs/${clubId}`,
+                type: 'GET',
+                success: function(response) {
+                    if (response.code === 200) {
+                        const club = response.data;
+                        $('#modalTitle').text('编辑社团');
+                        $('#clubId').val(club.id); // 确保 id 被正确设置
+                        $('#clubName').val(club.name);
+                        $('#clubStyle').val(club.style);
+                        $('#clubDescription').val(club.description);
+                        $('#memberCount').val(club.memberCount);
+
+                        const timestamp = new Date().getTime();
+                        if (club.logoPath) {
+                            $('#logoPreview').attr('src', `${baseUrl}/uploads/${club.logoPath}?t=${timestamp}`).show();
+                        } else {
+                            $('#logoPreview').hide();
+                        }
+
+                        $('#clubModal').modal('show');
+                    }
+                }
+            });
+        }
+
+        // 保存社团
+        function saveClub() {
+            const clubId = $('#clubId').val();
+            const clubData = {
+                id: clubId, // 确保 id 被包含在请求数据里
+                name: $('#clubName').val(),
+                style: $('#clubStyle').val(),
+                description: $('#clubDescription').val(),
+                memberCount: $('#memberCount').val() || 0
+            };
+
+            const fileInput = $('#logoUpload')[0];
+            const file = fileInput.files[0];
+
+            if (file) {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                $.ajax({
+                    url: '/api/clubs/upload',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.code === 200) {
+                            clubData.logoPath = response.data;
+                            saveClubData(clubId, clubData);
+                        }
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        console.log("状态码: " + jqXHR.status);
+                        console.log("错误信息: " + errorThrown);
+                        alert('文件上传失败，请稍后重试');
+                    }
+                });
+            }
+        }
+
+        function saveClubData(clubId, clubData) {
+            const url = clubId? '/api/clubs' : '/api/clubs';
+            const method = clubId? 'PUT' : 'POST';
+
+            $.ajax({
+                url: url,
+                type: method,
+                contentType: 'application/json',
+                data: JSON.stringify(clubData),
+                success: function(response) {
+                    if (response.code === 200) {
+                        alert(response.message);
+                        $('#clubModal').modal('hide');
+                        loadClubTable();
+                        initDashboard(); // 更新仪表盘数据
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        }
+
+        // 删除社团
+        function deleteClub(clubId) {
+            if (confirm('确定要删除这个社团吗？')) {
+                $.ajax({
+                    url: `/api/clubs/${clubId}`,
+                    type: 'DELETE',
+                    success: function(response) {
+                        if (response.code === 200) {
+                            alert(response.message);
+                            loadClubTable();
+                            initDashboard(); // 更新仪表盘数据
+                            initBarChart(); // 更新图表
+                        } else {
+                            alert(response.message);
+                        }
+                    }
+                });
+            }
+        }
+
+        // 批量删除社团
+        function batchDeleteClubs() {
+            $.ajax({
+                url: '/api/clubs/batch',
+                type: 'DELETE',
+                contentType: 'application/json',
+                data: JSON.stringify(selectedClubs),
+                success: function(response) {
+                    if (response.code === 200) {
+                        alert(response.message);
+                        $('#selectAll').prop('checked', false);
+                        selectedClubs = [];
+                        $('#batchDeleteBtn').prop('disabled', true);
+                        loadClubTable();
+                        initDashboard(); // 更新仪表盘数据
+                        initBarChart(); // 更新图表
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        }
+
+        // 更新选中的社团
+        function updateSelectedClubs() {
+            selectedClubs = [];
+            $('.club-checkbox:checked').each(function() {
+                selectedClubs.push(parseInt($(this).val()));
+            });
+
+            $('#batchDeleteBtn').prop('disabled', selectedClubs.length === 0);
+        }
+
+        // 初始化柱状图
+        function initBarChart() {
+            const chartDom = document.getElementById('barChart');
+            const myChart = echarts.init(chartDom);
+
+            myChart.showLoading();
+
+            $.ajax({
+                url: '/api/clubs/countByStyle',
+                type: 'GET',
+                success: function(response) {
+                    myChart.hideLoading();
+
+                    if (response.code === 200) {
+                        const data = response.data;
+                        const styles = data.map(item => item.name);
+                        const counts = data.map(item => item.value);
+
+                        const option = isVerticalChart? getVerticalOption(styles, counts) : getHorizontalOption(styles, counts);
+                        myChart.setOption(option);
+                    }
+                }
+            });
+
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                myChart.resize();
+            });
+        }
+
+        // 垂直柱状图配置
+        function getVerticalOption(styles, counts) {
+            return {
+                title: {
+                    text: '各风格社团数量统计',
+                    subtext: '垂直柱状图',
+                    left: 'center'
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    },
+                    formatter: '{b}<br/>数量: {c}'
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: styles,
+                    axisLabel: {
+                        interval: 0,
+                        rotate: 30
+                    },
+                    name: '社团风格',
+                    nameLocation: 'middle',
+                    nameGap: 30
+                },
+                yAxis: {
+                    type: 'value',
+                    name: '数量',
+                    axisLine: {
+                        show: true
+                    }
+                },
+                series: [{
+                    name: '社团数量',
+                    type: 'bar',
+                    data: counts,
+                    itemStyle: {
+                        color: function(params) {
+                            const colorList = ['#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452'];
+                            return colorList[params.dataIndex % colorList.length];
+                        }
+                    },
+                    showBackground: true,
+                    backgroundStyle: {
+                        color: 'rgba(180, 180, 180, 0.2)'
+                    },
+                    label: {
+                        show: true,
+                        position: 'top'
+                    }
+                }]
+            };
+        }
+
+        // 横向柱状图配置
+        function getHorizontalOption(styles, counts) {
+            return {
+                title: {
+                    text: '各风格社团数量统计',
+                    subtext: '横向柱状图',
+                    left: 'center'
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow'
+                    },
+                    formatter: '{b}<br/>数量: {c}'
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'value',
+                    name: '数量',
+                    axisLine: {
+                        show: true
+                    }
+                },
+                yAxis: {
+                    type: 'category',
+                    data: styles,
+                    name: '社团风格',
+                    nameLocation: 'middle',
+                    nameGap: 30
+                },
+                series: [{
+                    name: '社团数量',
+                    type: 'bar',
+                    data: counts,
+                    itemStyle: {
+                        color: function(params) {
+                            const colorList = ['#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452'];
+                            return colorList[params.dataIndex % colorList.length];
+                        }
+                    },
+                    showBackground: true,
+                    backgroundStyle: {
+                        color: 'rgba(180, 180, 180, 0.2)'
+                    },
+                    label: {
+                        show: true,
+                        position: 'right'
+                    }
+                }]
+            };
+        }
+
+        // 切换内容区域
+        function switchContent(contentType) {
+            $('#homeContent, #dashboardContent, #clubManageContent, #dataVisualContent').hide();
+
+            switch(contentType) {
+                case 'dashboard':
+                    $('#dashboardContent').show();
+                    $('#dashboardMenu').addClass('active').siblings().removeClass('active');
+                    break;
+                case 'clubManage':
+                    $('#clubManageContent').show();
+                    $('#clubManageMenu').addClass('active').siblings().removeClass('active');
+                    break;
+                case 'dataVisual':
+                    $('#dataVisualContent').show();
+                    $('#dataVisualMenu').addClass('active').siblings().removeClass('active');
+                    break;
+            }
+        }
+
+        // 显示首页内容
+        function showHomeContent() {
+            $('#homeContent').show();
+            $('.sidebar a').removeClass('active');
+            $('#homeMenu').addClass('active');
+        }
+    });
+</script>
+</body>
+</html>

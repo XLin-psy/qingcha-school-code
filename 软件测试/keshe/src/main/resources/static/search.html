@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>培训课程查询</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        }
+        .search-container input {
+            width: 300px;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        .search-container button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .search-container button.reset {
+            background-color: #f44336;
+        }
+        .result-container {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .no-result {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>培训课程查询</h2>
+    
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="输入课程名称或培训师">
+        <button onclick="searchTrainings()">查询</button>
+        <button class="reset" onclick="resetSearch()">重置</button>
+    </div>
+    
+    <div class="result-container">
+        <table id="training-table">
+            <thead>
+                <tr>
+                    <th>名称</th>
+                    <th>培训师</th>
+                    <th>时长</th>
+                    <th>地点</th>
+                </tr>
+            </thead>
+            <tbody id="training-list">
+                <!-- 查询结果将在这里显示 -->
+            </tbody>
+        </table>
+        <div id="no-result" class="no-result" style="display: none;">
+            未找到匹配的培训课程
+        </div>
+    </div>
+
+    <script>
+        const apiBaseUrl = 'http://localhost:8080/api/trainings';
+        
+        async function searchTrainings() {
+            const keyword = document.getElementById('search-input').value.trim();
+            const tbody = document.getElementById('training-list');
+            const noResult = document.getElementById('no-result');
+            
+            tbody.innerHTML = '';
+            noResult.style.display = 'none';
+            
+            if (!keyword) {
+                alert('请输入查询关键词');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${apiBaseUrl}/search?keyword=${encodeURIComponent(keyword)}`);
+                if (!response.ok) throw new Error('查询失败');
+                const trainings = await response.json();
+                
+                if (!trainings || trainings.length === 0) {
+                    noResult.style.display = 'block';
+                    return;
+                }
+                
+                trainings.forEach(training => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${training.name || ''}</td>
+                        <td>${training.trainer || ''}</td>
+                        <td>${training.duration || ''}</td>
+                        <td>${training.location || ''}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('查询出错:', error);
+                alert('查询出错: ' + error.message);
+            }
+        }
+
+        function resetSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('training-list').innerHTML = '';
+            document.getElementById('no-result').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

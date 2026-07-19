@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta http-equiv="X-UA-Compatible" content="ie=edge">
+   <title>用户首页</title>
+   <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+   <link th:href="@{/asserts/css/sidebar.css}" rel="stylesheet" type="text/css" media="all" />
+    <link rel="stylesheet" type="text/css"  th:href="@{/asserts/css/Carousel.css}">
+   <style>
+      .btn{
+         width: 40px;
+         height: 40px;
+         background-color: rgba(255, 255, 255, 0);
+         background-image: url("[[@{/}]]asserts/img/button.jpg");
+         /*background-image: url(../asserts/img/button.jpg);*/
+         background-repeat: no-repeat;
+         background-size: 100%;
+         border: 0;
+         outline: none;
+         position: absolute;
+         top: 20px;
+         left: 10px;
+         transition: all 0.5s;
+         cursor: pointer;
+      }
+      .userphoto{
+          width: 130px;
+          height: 130px;
+          border-radius:50%;
+      }
+
+       a{
+           color: white;
+       }
+   </style>
+</head>
+<body>
+   <div id="wrapper" style="left:0;">
+        <!--引入公共侧边栏-->
+       <div th:replace="~{common::commonSidebar}"></div>
+        <!--引入按钮-->
+       <button th:replace="~{common::commonBtn}"></button>
+       <!-- 内容区域 -->
+       <div class="banner">
+           <div class="body">
+               <div class="cube">
+                   <div class="box1">
+                       <img th:src="@{/asserts/img/1.jpg}" alt="萌宠1" class="img3">
+                   </div>
+
+                   <div class="box2">
+                       <img th:src="@{/asserts/img/2.jpg}" alt="萌宠2" class="img3">
+                   </div>
+
+                   <div class="box3">
+                       <img th:src="@{/asserts/img/3.jpg}" alt="萌宠3" class="img3">
+                   </div>
+
+                   <div class="box4">
+                       <img th:src="@{/asserts/img/4.jpg}" alt="萌宠4" class="img3">
+                   </div>
+
+                   <div class="box5">
+                       <img th:src="@{/asserts/img/5.jpg}" alt="萌宠5" class="img3">
+                   </div>
+
+                   <div class="box6">
+                       <img th:src="@{/asserts/img/6.jpg}" alt="萌宠6" class="img3">
+                   </div>
+               </div>
+           </div>
+      </div>
+   </div>
+   <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+   <script th:src="@{/asserts/js/sidebar.js}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>角色统计</title>
+    <script src="https://cdn.staticfile.org/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.staticfile.org/echarts/5.4.0/echarts.min.js"></script>
+</head>
+<body>
+<div id="main" style="width: 600px;height:400px;"></div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        // 初始化ECharts实例
+        var myChart = echarts.init(document.getElementById('main'));
+
+        // Ajax请求数据
+        $.ajax({
+            url: '/api/roleCounts',
+            type: 'GET',
+            success: function(data) {
+                // 提取角色名称和数量
+                let roles = data.map(item => item.role);
+                let counts = data.map(item => item.count);
+
+                // 配置图表选项
+                var option = {
+                    title: {
+                        text: '角色用户数量统计'
+                    },
+                    tooltip: {},
+                    xAxis: {
+                        data: roles
+                    },
+                    yAxis: {},
+                    series: [{
+                        name: '数量',
+                        type: 'bar',
+                        data: counts
+                    }]
+                };
+
+                // 使用配置项显示图表
+                myChart.setOption(option);
+            },
+            error: function() {
+                alert('数据加载失败！');
+            }
+        });
+    });
+</script>
+</body>
+</html>

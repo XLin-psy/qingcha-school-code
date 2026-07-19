@@ -1,0 +1,74 @@
+.box {
+    background: rgba(55, 64, 90, 0.45);
+    padding: 2em 3em;
+    border-radius: 0px;
+}
+
+.box form {
+    margin-top: 2em;
+}
+.box input[type="text"]{
+    padding: 0;
+    margin: 0 0 22px 0;
+    height: 35px;
+    width: 34%;
+    color: #5b4099;
+    font-size: 0.8em;
+    font-weight: 400;
+    padding-top: 0;
+    text-align: left;
+    margin-right: 0.5em;
+    padding: 9px 0;
+}
+.box input[type="date"]{
+    padding: 0;
+    margin: 0 0 22px 0;
+    height: 35px;
+    width: 34%;
+    color: #5b4099;
+    font-size: 0.8em;
+    font-weight: 400;
+    padding-top: 0;
+    text-align: left;
+    margin-right: 0.5em;
+    padding: 9px 0;
+}
+.box input[type="file"]{
+    padding: 0;
+    margin: 0 0 22px 0;
+    height: 35px;
+    width: 34%;
+    color: #5b4099;
+    font-size: 1em;
+    font-weight: 400;
+    padding-top: 0;
+    text-align: left;
+    margin-right: 0.5em;
+    padding: 9px 0;
+}
+.dropDownBox{
+    padding: 0;
+    margin: 0 0 22px 0;
+    height: 35px;
+    width: 34%;
+    color: #5b4099;
+    font-size: 0.8em;
+    font-weight: 400;
+    padding-top: 0;
+    text-align: left;
+    margin-right: 0.5em;
+    padding: 9px 0;
+}
+.box input[type="submit"] {
+    font-size: 1em;
+    padding: .8em 1em;
+    text-transform: capitalize;
+    border: none;
+    outline: none;
+    background: #6A67CE;
+    color: #fff;
+    cursor: pointer;
+    width: 35%;
+'Ubuntu', sans-serif;
+    margin: 0 0 0 3em;
+}

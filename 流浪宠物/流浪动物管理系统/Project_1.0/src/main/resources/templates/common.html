@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>相同代码抽取</title>
+</head>
+<body>
+<!-- 侧边栏 -->
+    <div class="sidebar" th:fragment="commonSidebar">
+        <div class="headSculpture">
+            <a href="/toReplaceHeadSculpturePage">
+                <img th:src="@{${fileName}}" alt="用户头像" class="userphoto">
+            </a>
+            <p>昵称：[[${loginUser.getNickname()}]]</p>
+            <p><a href="/toEditPage" class="EditInfo" style="text-decoration:none">编辑资料</a></p>
+
+        </div>
+        <div class="option">
+            <ul>
+                <li><img th:src="@{/asserts/img/home.jpg}" alt="">
+                    <a href="/user/index" style="text-decoration:none">
+                        <p>首页</p>
+                    </a>
+                </li>
+
+                <li><img th:src="@{/asserts/img/works.jpg}" alt="">
+                    <a th:href="@{/toPatListPage(currentPage=0)}" style="text-decoration:none">
+                        <p>我要领养</p>
+                    </a>
+                </li>
+
+                <li><img th:src="@{/asserts/img/request.jpg}" alt="">
+                    <a th:href="@{/toMyApplicationPage}" style="text-decoration:none">
+                        <p>我的申请</p>
+                    </a>
+                </li>
+
+                <li><img th:src="@{/asserts/img/release.jpg}" alt="">
+                    <a href="/toMyPetsPage?currentPage=0" style="text-decoration:none">
+                        <p>我的宠物</p>
+                    </a>
+                </li>
+                <li><img th:src="@{/asserts/img/upload.jpg}" alt="">
+                    <a href="/toReportAnimalsPage" style="text-decoration:none">
+                        <p>上报动物</p>
+                    </a>
+                </li>
+                <li><img th:src="@{/asserts/img/shiwu.jpg}" alt="">
+                    <a href="/toLookingForAnimals" style="text-decoration:none">
+                        <p>萌宠走丢</p>
+                    </a>
+                </li>
+                <li><img th:src="@{/asserts/img/collection.jpg}" alt="" >
+                    <a href="/toSquarePage?currentPage=0" style="text-decoration:none">
+                        <p>广场</p>
+                    </a>
+                </li>
+                <li><img th:src="@{/asserts/img/setup.jpg}" alt="">
+                    <a th:href="@{/logout}" style="text-decoration:none">
+                        <p>退出</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div >
+    <!-- 侧边栏按钮 -->
+    <button class="btn" th:fragment="commonBtn"></button>
+
+</body>
+</html>

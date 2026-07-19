@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>管理员登录页面</title>
+  <link th:href="@{/asserts/css/adminLogin.css}" rel="stylesheet">
+  <style>
+    p{
+      font-size: 1rem;
+    }
+    .user_img{
+      position: relative;
+      height: 80px;
+      width: 80px;
+
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <form action="/adminLogin" method="post">
+    <p>管理员登录</p>
+
+    <input type="text" placeholder="账号" name="adminAccount"><br>
+    <input type="password" placeholder="密码" name="adminPassword"><br>
+    <input type="submit" value="提 交">
+    <p style="color: red" th:text="${msg}" th:if="${not #strings.isEmpty(msg)}"></p>
+  </form>
+
+  <div class="drops">
+    <div class="drop drop-1"></div>
+    <div class="drop drop-2">
+      <a href="/index.html"><img th:src="@{/asserts/img/user.jpg}" width="50px" height="50px" class="user_img"></a>
+    </div>
+    <div class="drop drop-3"></div>
+    <div class="drop drop-4">
+    </div>
+    <div class="drop drop-5"></div>
+  </div>
+</div>
+
+  
+</body>
+</html>

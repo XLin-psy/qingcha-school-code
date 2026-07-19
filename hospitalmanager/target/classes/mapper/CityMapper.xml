@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.j.mapper.CityMapper">
+    <select id="findCityByProvince" resultType="com.j.pojo.City" parameterType="String">
+        SELECT * FROM city WHERE province = #{province}
+    </select>
+
+    <select id="findCityByName" resultType="com.j.pojo.City" parameterType="String">
+        SELECT * FROM city WHERE city_name = #{cityName}
+    </select>
+</mapper>

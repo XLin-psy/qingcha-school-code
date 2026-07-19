@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <title>Question and User Management</title>
+</head>
+
+<body class="bg-gray-100">
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-4">Question and User Management</h1>
+
+    <!-- Question Section -->
+    <div class="bg-white p-4 rounded shadow mb-4">
+        <h2 class="text-2xl font-bold mb-2">Questions</h2>
+        <button id="getAllQuestions" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-2">
+            Get All Questions
+        </button>
+        <div id="questionList" class="mt-2"></div>
+        <form id="createQuestionForm" class="mt-4">
+            <input type="text" id="questionTitle" placeholder="Title" class="border p-2 w-full mb-2">
+            <input type="text" id="questionContent" placeholder="Content" class="border p-2 w-full mb-2">
+            <input type="number" id="questionUserId" placeholder="User ID" class="border p-2 w-full mb-2">
+            <button type="submit"
+                    class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">Create Question</button>
+        </form>
+    </div>
+
+    <!-- User Section -->
+    <div class="bg-white p-4 rounded shadow">
+        <h2 class="text-2xl font-bold mb-2">Users</h2>
+        <button id="getAllUsers" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mb-2">
+            Get All Users
+        </button>
+        <div id="userList" class="mt-2"></div>
+        <form id="registerUserForm" class="mt-4">
+            <input type="text" id="username" placeholder="Username" class="border p-2 w-full mb-2">
+            <input type="password" id="password" placeholder="Password" class="border p-2 w-full mb-2">
+            <input type="email" id="email" placeholder="Email" class="border p-2 w-full mb-2">
+            <input type="text" id="phone" placeholder="Phone" class="border p-2 w-full mb-2">
+            <button type="submit"
+                    class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">Register User</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_URL = 'http://localhost:8080/api';
+
+    // Get all questions
+    document.getElementById('getAllQuestions').addEventListener('click', async () => {
+        try {
+            const response = await fetch(`${API_URL}/questions`);
+            const questions = await response.json();
+            const questionList = document.getElementById('questionList');
+            questionList.innerHTML = '';
+            questions.forEach(question => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                        <p>${question.title}: ${question.content}</p>
+                        <button onclick="updateQuestion(${question.id})" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-2 rounded mr-2">Update</button>
+                        <button onclick="deleteQuestion(${question.id})" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded">Delete</button>
+                    `;
+                questionList.appendChild(div);
+            });
+        } catch (error) {
+            console.error('Error fetching questions:', error);
+        }
+    });
+
+    // Create a question
+    document.getElementById('createQuestionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('questionTitle').value;
+        const content = document.getElementById('questionContent').value;
+        const userId = parseInt(document.getElementById('questionUserId').value);
+        try {
+            const response = await fetch(`${API_URL}/questions`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ title, content, userId })
+            });
+            const result = await response.text();
+            alert(result);
+        } catch (error) {
+            console.error('Error creating question:', error);
+        }
+    });
+
+    // Update a question
+    async function updateQuestion(id) {
+        const title = prompt('Enter new title');
+        const content = prompt('Enter new content');
+        const userId = parseInt(prompt('Enter new user ID'));
+        try {
+            const response = await fetch(`${API_URL}/questions/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ title, content, userId, id })
+            });
+            const result = await response.text();
+            alert(result);
+        } catch (error) {
+            console.error('Error updating question:', error);
+        }
+    }
+
+    // Delete a question
+    async function deleteQuestion(id) {
+        if (confirm('Are you sure you want to delete this question?')) {
+            try {
+                const response = await fetch(`${API_URL}/questions/${id}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.text();
+                alert(result);
+            } catch (error) {
+                console.error('Error deleting question:', error);
+            }
+        }
+    }
+
+    // Get all users
+    document.getElementById('getAllUsers').addEventListener('click', async () => {
+        try {
+            const response = await fetch(`${API_URL}/users`);
+            const users = await response.json();
+            const userList = document.getElementById('userList');
+            userList.innerHTML = '';
+            users.forEach(user => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                        <p>${user.username}</p>
+                        <button onclick="updateUser(${user.id})" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-2 rounded mr-2">Update</button>
+                        <button onclick="deleteUser(${user.id})" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded">Delete</button>
+                    `;
+                userList.appendChild(div);
+            });
+        } catch (error) {
+            console.error('Error fetching users:', error);
+        }
+    });
+
+    // Register a user
+    document.getElementById('registerUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        try {
+            const response = await fetch(`${API_URL}/users/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    user: {
+                        username,
+                        password
+                    },
+                    userProfile: {
+                        email,
+                        phone
+                    }
+                })
+            });
+            const result = await response.text();
+            alert(result);
+        } catch (error) {
+            console.error('Error registering user:', error);
+        }
+    });
+
+    // Update a user
+    async function updateUser(id) {
+        const username = prompt('Enter new username');
+        const password = prompt('Enter new password');
+        const email = prompt('Enter new email');
+        const phone = prompt('Enter new phone');
+        try {
+            const response = await fetch(`${API_URL}/users/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    user: {
+                        id,
+                        username,
+                        password
+                    },
+                    userProfile: {
+                        email,
+                        phone
+                    }
+                })
+            });
+            const result = await response.text();
+            alert(result);
+        } catch (error) {
+            console.error('Error updating user:', error);
+        }
+    }
+
+    // Delete a user
+    async function deleteUser(id) {
+        if (confirm('Are you sure you want to delete this user?')) {
+            try {
+                const response = await fetch(`${API_URL}/users/${id}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.text();
+                alert(result);
+            } catch (error) {
+                console.error('Error deleting user:', error);
+            }
+        }
+    }
+</script>
+</body>
+
+</html>

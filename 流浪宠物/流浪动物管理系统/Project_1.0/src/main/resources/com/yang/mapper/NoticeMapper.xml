@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yang.mapper.NoticeMapper">
+
+    <cache type="org.mybatis.caches.ehcache.EhcacheCache"></cache>
+    <insert id="insertNewNotice">
+        INSERT INTO `notice`(`NoticeID`,`AnimalName`,`UserID`,`LostDate`,
+                             `VarietiesID`,`Photo`,`Sex`,`Describe`,`State`,`LostPlace`,releaseDate)
+        values(#{noticeId},#{animalName},#{userId},#{lostDate},#{varietiesId},
+               #{fis},#{sex},#{describe},0,#{lostPlace},#{releaseDate})
+
+    </insert>
+
+    <select id="findMaxNoticeId" resultType="int">
+        SELECT COUNT(*) FROM notice
+    </select>
+    <select id="getNumOfNoticeId" resultType="int">
+        SELECT COUNT(*) FROM notice WHERE `RetrieveDate` IS NULL
+    </select>
+
+
+    <select id="getAllNotice" resultMap="myNotice">
+        SELECT notice.*,user.`UserID`,user.`UserName`,varieties.`name` FROM `notice`
+            LEFT JOIN `user` ON `notice`.`UserID`=user.`UserID`
+            LEFT JOIN varieties ON varieties.`VarietiesID`=notice.`VarietiesID`
+            WHERE `RetrieveDate` IS NULL
+            LIMIT #{startNo},#{pageSize}
+    </select>
+
+    <resultMap id="myNotice" type="com.yang.bean.Notice">
+        <result property="user.username" column="username"/>
+        <result property="varieties.name" column="name"/>
+
+    </resultMap>
+
+    <select id="getNoticeByUserId" resultType="com.yang.bean.Notice">
+        select * from notice where UserID=#{userid}
+    </select>
+
+    <update id="deleteInfo">
+        update notice set RetrieveDate=#{RetrieveDate}
+        where userid=#{userId} and NoticeID=#{infoId}
+    </update>
+
+
+</mapper>

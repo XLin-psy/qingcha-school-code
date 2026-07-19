@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>上报动物页面</title>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/asserts/css/sidebar.css}" rel="stylesheet" type="text/css" media="all" />
+    <link th:href="@{/asserts/css/myPatsPage.css}" rel="stylesheet" type="text/css" media="all" />
+    <link th:href="@{/asserts/css/editAnimalPage.css}" rel="stylesheet" media="all">
+    <style>
+        .btn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .userphoto{
+            width: 130px;
+            height: 130px;
+            border-radius:50%;
+        }
+        .table-responsive{
+            position: fixed;
+            top: 100px;
+        }
+
+        .table-responsive{
+            width: 60%;
+        }
+        td{
+            height: 50px;
+            text-align: center;
+        }
+    </style>
+    <style>
+        .mypats_img
+        {
+            position: relative;
+            top: 15px;
+            height: 150px;
+            width: 150px;
+            border-radius:50%;
+        }
+        .pageshow{
+            position: relative;
+            margin-left: 30px;
+
+        }
+    </style>
+    <style>
+        .report_box{
+            position: relative;
+            top: 50px;
+            width: 600px;
+            height: 600px;
+            background-color: blueviolet;
+            left: 500px;
+        }
+        .box{
+            position: relative;
+            top: 20px;
+            /*float: left;*/
+            /*left: 90px;*/
+            height: 600px;
+            width: 50%;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 10px 0;
+            background: #fff;
+        }
+    </style>
+
+</head>
+<body>
+<div id="wrapper" style="left:0">
+    <div th:replace="~{common::commonSidebar}"></div>
+    <!--引入按钮-->
+    <button th:replace="~{common::commonBtn}"></button>
+
+    <div class="banner">
+        <div class="box">
+            <form action="/addNewAnimal" method="post" enctype="multipart/form-data">
+                编   号：<input type="text" name="animalID"  readonly="true" th:value="${maxAnimalId}"><br/>
+                姓   名：<input type="text" name="animalName" ><br/>
+                种   类：
+                <select class="dropDownBox" name="varietiesID">
+                    <option th:each="v:${varieties}" th:text="${v.name}" th:value="${v.VarietiesID}"></option>
+                </select><br/>
+
+                上 报 人：<input type="text"  readonly="true" th:value="${loginUser.username}"><br/>
+                活动地点：<input type="text" name="activity"><br/>
+                特征描述：<input type="text" name="describe"><br/>
+                性别：
+                <input name="sex" type="radio" value="1"
+                       />雄 性
+                <input name="sex" type="radio" value="0"
+                       />雌 性<br/>
+
+                上传照片：<input type="file" name="animalPhotos"><br/>
+                <input type="submit" value="保存">
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+<script th:src="@{/asserts/js/sidebar.js}"></script>
+
+
+</body>
+</html>

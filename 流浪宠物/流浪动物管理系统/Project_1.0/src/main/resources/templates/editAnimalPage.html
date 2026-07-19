@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>动物管理页面</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+    <script type="text/javascript" th:src="@{/webjars/jquery/3.5.0/jquery.min.js}"></script>
+    <link th:href="@{/webjars/bootstrap/4.5.2/css/bootstrap.min.css}" rel="stylesheet">
+    <script th:src="@{/webjars/bootstrap/4.5.2/js/bootstrap.min.js}" type="text/javascript" charset="utf-8"></script>
+    <script th:src="@{/asserts/js/sidebar.js}"></script>
+    <script th:src="@{/asserts/js/managePets.js}"></script>
+
+    <link th:href="@{/asserts/css/editAnimalPage.css}" rel="stylesheet" media="all">
+
+    <link th:href="@{/asserts/css/managePets.css}" rel="stylesheet">
+    <link th:href="@{/asserts/css/adminPage.css}" rel="stylesheet" type="text/css" media="all" />
+    <style>
+        .adminBtn{
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0);
+            background-image: url("[[@{/}]]asserts/img/button.jpg");
+            /*background-image: url(../asserts/img/button.jpg);*/
+            background-repeat: no-repeat;
+            background-size: 100%;
+            border: 0;
+            outline: none;
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            transition: all 0.5s;
+            cursor: pointer;
+
+        }
+        .box{
+            position: relative;
+            top: 20px;
+            /*float: left;*/
+            /*left: 90px;*/
+            height: 100%;
+            width: 50%;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 10px 0;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper" style="left:0;">
+    <!--引入公共侧边栏-->
+    <div th:replace="~{adminCommonPage::commonSidebar}"></div>
+    <!--引入按钮-->
+    <button th:replace="~{adminCommonPage::commonBtn}"></button>
+    <!-- 内容区域 -->
+    <div class="banner">
+        <div class="box">
+            <h4 style="top: 10px;position: relative">动物信息编辑页面</h4>
+            <form action="/updateAnimalInfo" method="post" enctype="multipart/form-data">
+                编   号：<input type="text" name="animalID" th:value="${EditAnimal.getAnimalID()}" readonly="true"><br/>
+                姓   名：<input type="text" name="animalName" th:value="${EditAnimal.getAnimalName()}"><br/>
+                种   类：
+                <select class="dropDownBox" name="varietiesID">
+                    <option th:each="v:${varieties}" th:text="${v.name}" th:value="${v.VarietiesID}" th:selected="${v.VarietiesID==EditAnimal.getVarieties().getVarietiesID()}"></option>
+                </select><br/>
+
+                上 报 人：<input type="text"  readonly="true" th:value="${EditAnimal.getUser().getUsername()}"><br/>
+                活动地点：<input type="text" name="activity" th:value="${EditAnimal.getActivity()}"><br/>
+                领养条件：<input type="text" name="Conditions" th:value="${EditAnimal.getconditions()}"><br/>
+                特征描述：<input type="text" name="describe" th:value="${EditAnimal.getDescribe()}"><br/>
+                <input name="state" type="radio" value="1"
+                       th:checked="${EditAnimal.getState()==1}"/>已领养
+                <input name="state" type="radio" value="0"
+                       th:checked="${EditAnimal.getState()==0}"/>未领养<br/><br/>
+                <input name="sex" type="radio" value="1"
+                       th:checked="${EditAnimal.getSex()==1}"/>雄 性
+                <input name="sex" type="radio" value="0"
+                       th:checked="${EditAnimal.getSex()==0}"/>雌 性<br/>
+
+                上传照片：<input type="file" name="animalPhotos"><br/>
+                <input type="submit" value="保存">
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

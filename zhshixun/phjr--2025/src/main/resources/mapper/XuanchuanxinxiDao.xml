@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phjr.dao.XuanchuanxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.phjr.entity.XuanchuanxinxiEntity" id="xuanchuanxinxiMap">
+        <result property="xuanchuanbiaoti" column="xuanchuanbiaoti"/>
+        <result property="xuanchuanshijian" column="xuanchuanshijian"/>
+        <result property="xuanchuanneirong" column="xuanchuanneirong"/>
+        <result property="xuanchuantupian" column="xuanchuantupian"/>
+        <result property="discussnum" column="discussnum"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.phjr.entity.vo.XuanchuanxinxiVO" >
+		SELECT * FROM xuanchuanxinxi  xuanchuanxinxi         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.phjr.entity.vo.XuanchuanxinxiVO" >
+		SELECT  xuanchuanxinxi.* FROM xuanchuanxinxi  xuanchuanxinxi 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.phjr.entity.view.XuanchuanxinxiView" >
+
+		SELECT  xuanchuanxinxi.* FROM xuanchuanxinxi  xuanchuanxinxi 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.phjr.entity.view.XuanchuanxinxiView" >
+		SELECT * FROM xuanchuanxinxi  xuanchuanxinxi <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

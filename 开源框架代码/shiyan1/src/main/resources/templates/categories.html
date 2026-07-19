@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>账目分类管理</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h1>账目分类管理</h1>
+<form action="/accounting/categories" method="post">
+    <label for="name">分类名称:</label>
+    <input type="text" id="name" name="name" required>
+    <button type="submit">添加分类</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>分类名称</th>
+        <th>操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="category : ${categories}">
+        <td th:text="${category.id}"></td>
+        <td th:text="${category.name}"></td>
+        <td>
+            <a th:href="@{/accounting/categories/{id}/edit(id=${category.id})}">编辑</a>
+            <a th:href="@{/accounting/categories/{id}/delete(id=${category.id})}">删除</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/static">返回主页</a>
+</body>
+</html>

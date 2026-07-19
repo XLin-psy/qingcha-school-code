@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yang.mapper.AnimalMapper">
+
+    <cache type="org.mybatis.caches.ehcache.EhcacheCache"></cache>
+    <select id="getAllAnimal" resultMap="myAnimal">
+        SELECT animal.*,varieties.*
+        FROM animal
+             LEFT JOIN varieties ON animal.VarietiesID=varieties.VarietiesID
+        WHERE state=0
+    </select>
+
+    <resultMap id="myAnimal" type="com.yang.bean.Animal">
+        <result property="varieties.varietiesID" column="varietiesID"/>
+        <result property="varieties.name" column="name"/>
+        <result property="user.username" column="username"/>
+        <result property="conditions" column="Conditions"/>
+    </resultMap>
+
+    <select id="getNumberOfAnimals" resultType="int">
+        SELECT COUNT(*) FROM animal
+    </select>
+
+    <select id="getNumberOfAnimalsAtUntreated" resultType="int">
+        SELECT COUNT(*) FROM animal where state=0
+    </select>
+
+    <select id="getAnimalsBySeparate" resultMap="myAnimal">
+        SELECT animal.*,varieties.*,`user`.UserName
+        FROM animal
+                 LEFT JOIN varieties ON animal.VarietiesID=varieties.VarietiesID
+                 LEFT JOIN `user` ON `user`.UserID = animal.`UserID`
+        WHERE state=0
+            LIMIT #{startNo},#{pageSize}
+    </select>
+
+
+    <resultMap id="myAdoptRelationship" type="com.yang.bean.AdoptRelationship">
+        <result property="animal.sex" column="animalSex"/>
+        <result property="animal.animalName" column="animalName"/>
+        <result property="admin.userName" column="aminName"/>
+    </resultMap>
+
+    <select id="getAnimalById" resultMap="myAnimal">
+
+        SELECT animal.*,varieties.VarietiesID Vid,varieties.name,user.UserName
+        FROM animal
+                 LEFT JOIN varieties ON animal.VarietiesID=varieties.VarietiesID
+                 LEFT JOIN `user` ON `user`.UserID = animal.`UserID`
+            where animalId=#{id}
+    </select>
+
+    <update id="updateAnimalPhotos">
+        update animal set photo = #{photoFis} where AnimalID = #{animalId}
+    </update>
+
+    <update id="updateAnimalInfo">
+        update animal
+            set animalname=#{name},varietiesID=#{varietiesId},
+                activity=#{activity},conditions=#{condition},
+                `describe`=#{depict},sex=#{sex},
+                `state`=#{state}
+              where AnimalID = #{animalId}
+    </update>
+
+    <update id="updateAnimalStateByAgreeToAdopt">
+        update animal set state=1 where animalId=#{animalId}
+    </update>
+
+    <select id="findMaxAnimalId" resultType="int">
+        SELECT MAX(animalid) FROM animal
+    </select>
+
+
+    <insert id="insertNewAnimal">
+        INSERT INTO animal(`AnimalID`,`UserID`,`FindDate`,`VarietiesID`,`Sex`,`Activity`,
+                           `State`,`Describe`,`AnimalName`)
+        VALUES(#{animalId},#{userId},#{findDate},#{varietiesId},#{sex},#{activity},
+               #{state},#{depict},#{name})
+    </insert>
+
+</mapper>

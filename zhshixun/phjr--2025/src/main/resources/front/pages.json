@@ -1,0 +1,626 @@
+
+{
+	"pages": [ {
+		"path": "pages/index/index",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "首页"
+		}
+	},{
+		"path": "pages/login/login",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "登录"
+		}
+	}, {
+		"path": "pages/register/register",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "注册"
+		}
+	}, {
+		"path": "pages/forget/forget",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "忘记密码"
+		}
+	}, {
+		"path": "pages/center/center",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的"
+		}
+	}, {
+		"path": "pages/user-info/user-info",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户信息"
+		}
+	}
+	, {
+		"path": "pages/news-detail/news-detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯详情"
+		}
+	}
+	,{
+		"path": "pages/qiye/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "企业"
+		}
+	},{
+		"path": "pages/qiye/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "企业"
+		}
+	}
+	,{
+		"path": "pages/qiye/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "企业"
+		}
+	}
+	,{
+		"path": "pages/yinxingguanliyuan/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "银行管理员"
+		}
+	},{
+		"path": "pages/yinxingguanliyuan/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "银行管理员"
+		}
+	}
+	,{
+		"path": "pages/yinxingguanliyuan/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "银行管理员"
+		}
+	}
+	,{
+		"path": "pages/users/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "平台管理员"
+		}
+	},{
+		"path": "pages/users/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "平台管理员"
+		}
+	}
+	,{
+		"path": "pages/users/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "平台管理员"
+		}
+	}
+	,{
+		"path": "pages/fengkongguanliyuan/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控管理员"
+		}
+	},{
+		"path": "pages/fengkongguanliyuan/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控管理员"
+		}
+	}
+	,{
+		"path": "pages/fengkongguanliyuan/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控管理员"
+		}
+	}
+	,{
+		"path": "pages/daikuanfuwu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款服务"
+		}
+	},{
+		"path": "pages/daikuanfuwu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款服务"
+		}
+	}
+	,{
+		"path": "pages/daikuanfuwu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款服务"
+		}
+	}
+	,{
+		"path": "pages/daikuanjilu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款记录"
+		}
+	},{
+		"path": "pages/daikuanjilu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款记录"
+		}
+	}
+	,{
+		"path": "pages/daikuanjilu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "贷款记录"
+		}
+	}
+	,{
+		"path": "pages/fengkongshuju/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控数据"
+		}
+	},{
+		"path": "pages/fengkongshuju/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控数据"
+		}
+	}
+	,{
+		"path": "pages/fengkongshuju/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "风控数据"
+		}
+	}
+	,{
+		"path": "pages/daiqianyue/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待签约"
+		}
+	},{
+		"path": "pages/daiqianyue/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待签约"
+		}
+	}
+	,{
+		"path": "pages/daiqianyue/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待签约"
+		}
+	}
+	,{
+		"path": "pages/yiqianyue/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已签约"
+		}
+	},{
+		"path": "pages/yiqianyue/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已签约"
+		}
+	}
+	,{
+		"path": "pages/yiqianyue/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已签约"
+		}
+	}
+	,{
+		"path": "pages/daihaikuan/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待还款"
+		}
+	},{
+		"path": "pages/daihaikuan/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待还款"
+		}
+	}
+	,{
+		"path": "pages/daihaikuan/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "待还款"
+		}
+	}
+	,{
+		"path": "pages/yiyuqi/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已逾期"
+		}
+	},{
+		"path": "pages/yiyuqi/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已逾期"
+		}
+	}
+	,{
+		"path": "pages/yiyuqi/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "已逾期"
+		}
+	}
+	,{
+		"path": "pages/haikuanjilu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "还款记录"
+		}
+	},{
+		"path": "pages/haikuanjilu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "还款记录"
+		}
+	}
+	,{
+		"path": "pages/haikuanjilu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "还款记录"
+		}
+	}
+	,{
+		"path": "pages/jianglijilu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "奖励记录"
+		}
+	},{
+		"path": "pages/jianglijilu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "奖励记录"
+		}
+	}
+	,{
+		"path": "pages/jianglijilu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "奖励记录"
+		}
+	}
+	,{
+		"path": "pages/xuanchuanxinxi/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "宣传信息"
+		}
+	},{
+		"path": "pages/xuanchuanxinxi/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "宣传信息"
+		}
+	}
+	,{
+		"path": "pages/xuanchuanxinxi/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "宣传信息"
+		}
+	}
+	,{
+		"path": "pages/kabao/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "卡包"
+		}
+	},{
+		"path": "pages/kabao/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "卡包"
+		}
+	}
+	,{
+		"path": "pages/kabao/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "卡包"
+		}
+	}
+	,{
+		"path": "pages/news/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯"
+		}
+	},{
+		"path": "pages/news/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯"
+		}
+	}
+	,{
+		"path": "pages/storeup/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "收藏表"
+		}
+	},{
+		"path": "pages/storeup/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "收藏表"
+		}
+	}
+	,{
+		"path": "pages/storeup/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "收藏表"
+		}
+	}
+	,{
+		"path": "pages/friendlink/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "友情链接"
+		}
+	},{
+		"path": "pages/friendlink/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "友情链接"
+		}
+	}
+	,{
+		"path": "pages/friendlink/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "友情链接"
+		}
+	}
+	,{
+		"path": "pages/messages/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户留言"
+		}
+	},{
+		"path": "pages/messages/liuyan",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户留言"
+		}
+	}
+	,{
+		"path": "pages/menu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "菜单"
+		}
+	},{
+		"path": "pages/menu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "菜单"
+		}
+	}
+	,{
+		"path": "pages/menu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "菜单"
+		}
+	}
+	,{
+		"path": "pages/discussdaikuanfuwu/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	},{
+		"path": "pages/discussdaikuanfuwu/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	}
+	,{
+		"path": "pages/discussdaikuanfuwu/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	}
+	,{
+		"path": "pages/discussxuanchuanxinxi/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	},{
+		"path": "pages/discussxuanchuanxinxi/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	}
+	,{
+		"path": "pages/discussxuanchuanxinxi/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "评论"
+		}
+	}
+	,{
+		"path": "pages/discussnews/list",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯评论"
+		}
+	},{
+		"path": "pages/discussnews/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯评论"
+		}
+	}
+	,{
+		"path": "pages/discussnews/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "活动资讯评论"
+		}
+	}
+	, {
+		"path": "pages/pay-confirm/pay-confirm",
+		"style": {
+			"navigationBarTitleText": "确认支付"
+		}
+	}
+    ,{
+        "path": "common/linkOthers/linkOthers",
+        "style": {
+			"navigationBarBackgroundColor": "#174ADD",
+			"navigationBarTextStyle": "white"
+        }
+    }
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "普惠金融管理系统",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#323232",
+		"selectedColor": "#174ADD",
+		"borderStyle": "white",
+		"backgroundColor": "#F6F8FE",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabs/index.png",
+				"selectedIconPath": "static/tabs/index1.png",
+				"text": "首页"
+			}
+			
+
+			,{
+				"pagePath": "pages/daikuanfuwu/list",
+				"iconPath": "/static/tabs/icon1.png",
+				"selectedIconPath": "/static/tabs/icon1_act.png",
+				"text": "贷款服务"
+			}
+
+			,{
+			 	"pagePath": "pages/news/list",
+				"iconPath": "static/tabs/news.png",
+			 	"selectedIconPath": "static/tabs/news_act.png",
+				"text": "活动资讯"
+			}
+
+
+
+
+			,{
+				"pagePath": "pages/center/center",
+				"iconPath": "static/tabs/mine.png",
+				"selectedIconPath": "static/tabs/mine1.png",
+				"text": "我的"
+			}
+		]
+	}
+}

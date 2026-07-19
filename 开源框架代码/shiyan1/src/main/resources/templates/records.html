@@ -1,0 +1,59 @@
+
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>记账记录管理</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h1>记账记录管理</h1>
+<form action="/accounting/records" method="post">
+    <label for="description">记录描述:</label>
+    <input type="text" id="description" name="description" required>
+    <label for="amount">金额:</label>
+    <input type="number" id="amount" name="amount" step="0.01" required>
+    <label for="date">日期:</label>
+    <input type="date" id="date" name="date" required>
+    <label for="categoryId">分类 ID:</label>
+    <input type="number" id="categoryId" name="categoryId" required>
+    <button type="submit">添加记录</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>记录描述</th>
+        <th>金额</th>
+        <th>日期</th>
+        <th>分类 ID</th>
+        <th>操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="record : ${records}">
+        <td th:text="${record.id}"></td>
+        <td th:text="${record.description}"></td>
+        <td th:text="${record.amount}"></td>
+        <td th:text="${#dates.format(record.date, 'yyyy-MM-dd')}"></td>
+        <td th:text="${record.categoryId}"></td>
+        <td>
+            <a th:href="@{/accounting/records/{id}/edit(id=${record.id})}">编辑</a>
+            <a th:href="@{/accounting/records/{id}/delete(id=${record.id})}">删除</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/static">返回主页</a>
+</body>
+</html>

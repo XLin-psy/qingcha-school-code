@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员页面相同代码抽取</title>
+</head>
+<body>
+<!-- 侧边栏 -->
+<div class="sidebar" th:fragment="commonSidebar">
+    <div class="headSculpture">
+
+        <p>昵称：[[${admin.getUserName()}]]</p>
+        <p>[[${#dates.format(admin.getLastDate(),'yyyy-MM-dd HH:mm:ss')}]]</p>
+<!--        <p><a href="/toEditPage" class="EditInfo" style="text-decoration:none">编辑资料</a></p>-->
+
+    </div>
+    <div class="option">
+        <ul>
+            <li><img th:src="@{/asserts/img/home.jpg}" alt="">
+                <a href="/adminLogin" style="text-decoration:none">
+                    <p>首页</p>
+                </a>
+            </li>
+
+            <li><img th:src="@{/asserts/img/works.jpg}" alt="">
+                <a th:href="@{/toManagePetsPage(currentPage=0)}" style="text-decoration:none">
+                    <p>管理动物</p>
+                </a>
+            </li>
+
+            <li><img th:src="@{/asserts/img/request.jpg}" alt="">
+                <a th:href="@{/toMangeUserPage}" style="text-decoration:none">
+                    <p>管理用户</p>
+                </a>
+            </li>
+
+            <li><img th:src="@{/asserts/img/release.jpg}" alt="">
+                <a href="/toReviewApplicationPage?currentPage=0" style="text-decoration:none">
+                    <p>审核申请</p>
+                </a>
+            </li>
+            <li><img th:src="@{/asserts/img/setup.jpg}" alt="">
+                <a th:href="@{/logout}" style="text-decoration:none">
+                    <p>退出</p>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div >
+<!-- 侧边栏按钮 -->
+<button class="adminBtn" th:fragment="commonBtn"></button>
+
+</body>
+</html>

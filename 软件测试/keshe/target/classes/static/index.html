@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业培训管理系统</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .form-group, .detail-group {
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+        .search-container input {
+            width: 300px;
+            padding: 5px;
+            margin-right: 10px;
+        }
+        #detail-container {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>企业培训管理系统</h2>
+    
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="输入课程名称或培训师查询">
+        <button onclick="searchTrainings()">查询</button>
+        <button onclick="loadTrainings()">重置</button>
+    </div>
+    
+    <div id="form-container" style="display: none;">
+        <h3 id="form-title">新增培训</h3>
+        <div class="form-group">
+            <label>名称:</label>
+            <input type="text" id="name" style="width: 300px;">
+        </div>
+        <div class="form-group">
+            <label>描述:</label>
+            <textarea id="description" style="width: 300px; height: 100px;"></textarea>
+        </div>
+        <div class="form-group">
+            <label>培训师:</label>
+            <input type="text" id="trainer" style="width: 300px;">
+        </div>
+        <div class="form-group">
+            <label>时长:</label>
+            <input type="text" id="duration" style="width: 300px;">
+        </div>
+        <div class="form-group">
+            <label>地点:</label>
+            <input type="text" id="location" style="width: 300px;">
+        </div>
+        <button onclick="saveTraining()">保存</button>
+        <button onclick="hideForm()">取消</button>
+    </div>
+    
+    <button onclick="showAddForm()">新增培训</button>
+    
+    <table id="training-table">
+        <thead>
+            <tr>
+                <th>名称</th>
+                <th>培训师</th>
+                <th>时长</th>
+                <th>地点</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody id="training-list">
+            <!-- 数据将在这里动态加载 -->
+        </tbody>
+    </table>
+
+    <div id="detail-container">
+        <h3 id="detail-title">课程详情</h3>
+        <div class="detail-group">
+            <label><strong>名称:</strong></label>
+            <p id="detail-name"></p>
+        </div>
+        <div class="detail-group">
+            <label><strong>描述:</strong></label>
+            <p id="detail-description"></p>
+        </div>
+        <div class="detail-group">
+            <label><strong>培训师:</strong></label>
+            <p id="detail-trainer"></p>
+        </div>
+        <div class="detail-group">
+            <label><strong>时长:</strong></label>
+            <p id="detail-duration"></p>
+        </div>
+        <div class="detail-group">
+            <label><strong>地点:</strong></label>
+            <p id="detail-location"></p>
+        </div>
+        <button onclick="hideDetail()">关闭</button>
+    </div>
+
+    <script>
+        let currentId = null;
+        const apiBaseUrl = 'http://localhost:8080/api/trainings';
+        
+        // 加载培训列表
+        async function loadTrainings() {
+            try {
+                const response = await fetch(apiBaseUrl);
+                if (!response.ok) throw new Error('网络响应不正常');
+                const trainings = await response.json();
+                const tbody = document.getElementById('training-list');
+                tbody.innerHTML = '';
+                
+                trainings.forEach(training => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${training.name}</td>
+                        <td>${training.trainer}</td>
+                        <td>${training.duration}</td>
+                        <td>${training.location}</td>
+                        <td>
+                            <button onclick="showTrainingDetail(${training.id})">查看</button>
+                            <button onclick="editTraining(${training.id})">编辑</button>
+                            <button onclick="deleteTraining(${training.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('加载培训列表失败:', error);
+                alert('加载培训列表失败: ' + error.message);
+            }
+        }
+        
+        // 搜索培训
+        async function searchTrainings() {
+            const keyword = document.getElementById('search-input').value.trim();
+            if (!keyword) {
+                loadTrainings();
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${apiBaseUrl}?keyword=${encodeURIComponent(keyword)}`);
+                if (!response.ok) throw new Error('搜索请求失败');
+                const trainings = await response.json();
+                const tbody = document.getElementById('training-list');
+                tbody.innerHTML = '';
+                
+                if (!trainings || trainings.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">未找到匹配的培训课程</td></tr>';
+                    alert(`未找到包含"${keyword}"的培训课程`);
+                    return;
+                }
+                
+                trainings.forEach(training => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${training.name}</td>
+                        <td>${training.trainer}</td>
+                        <td>${training.duration}</td>
+                        <td>${training.location}</td>
+                        <td>
+                            <button onclick="showTrainingDetail(${training.id})">查看</button>
+                            <button onclick="editTraining(${training.id})">编辑</button>
+                            <button onclick="deleteTraining(${training.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('搜索培训失败:', error);
+                alert('搜索失败: ' + error.message);
+            }
+        }
+        
+        // 显示课程详情
+        async function showTrainingDetail(id) {
+            try {
+                const response = await fetch(`${apiBaseUrl}/${id}`);
+                const training = await response.json();
+                
+                document.getElementById('detail-name').textContent = training.name;
+                document.getElementById('detail-description').textContent = training.description;
+                document.getElementById('detail-trainer').textContent = training.trainer;
+                document.getElementById('detail-duration').textContent = training.duration;
+                document.getElementById('detail-location').textContent = training.location;
+                document.getElementById('detail-container').style.display = 'block';
+            } catch (error) {
+                console.error('获取课程详情失败:', error);
+            }
+        }
+        
+        // 隐藏详情
+        function hideDetail() {
+            document.getElementById('detail-container').style.display = 'none';
+        }
+        
+        // 显示新增表单
+        function showAddForm() {
+            currentId = null;
+            document.getElementById('form-title').textContent = '新增培训';
+            document.getElementById('name').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('trainer').value = '';
+            document.getElementById('duration').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('form-container').style.display = 'block';
+        }
+        
+        // 显示编辑表单
+        async function editTraining(id) {
+            try {
+                const response = await fetch(`${apiBaseUrl}/${id}`);
+                const training = await response.json();
+                
+                currentId = id;
+                document.getElementById('form-title').textContent = '编辑培训';
+                document.getElementById('name').value = training.name;
+                document.getElementById('description').value = training.description;
+                document.getElementById('trainer').value = training.trainer;
+                document.getElementById('duration').value = training.duration;
+                document.getElementById('location').value = training.location;
+                document.getElementById('form-container').style.display = 'block';
+            } catch (error) {
+                console.error('获取培训详情失败:', error);
+            }
+        }
+        
+        // 隐藏表单
+        function hideForm() {
+            document.getElementById('form-container').style.display = 'none';
+        }
+        
+        // 保存培训
+        function validateTraining(training) {
+            const errors = [];
+            if (!training.name) errors.push("名称不能为空");
+            if (!training.trainer) errors.push("培训师不能为空");
+            if (errors.length > 0) {
+                alert("校验失败：\n" + errors.join("\n"));
+                throw new Error("Validation failed");
+            }
+        }
+
+        async function saveTraining() {
+            const training = {
+                name: document.getElementById('name').value.trim(),
+                description: document.getElementById('description').value.trim(),
+                trainer: document.getElementById('trainer').value.trim(),
+                duration: document.getElementById('duration').value.trim(),
+                location: document.getElementById('location').value.trim()
+            };
+
+
+            try {
+                if (currentId) {
+                    // 更新
+                    await fetch(`${apiBaseUrl}/${currentId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(training)
+                    });
+                } else {
+                    // 新增
+                    await fetch(apiBaseUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(training)
+                    });
+                }
+                
+                hideForm();
+                loadTrainings();
+            } catch (error) {
+                console.error('保存培训失败:', error);
+            }
+        }
+        
+        // 删除培训
+        async function deleteTraining(id) {
+            if (confirm('确定要删除这个培训吗？')) {
+                try {
+                    await fetch(`${apiBaseUrl}/${id}`, {
+                        method: 'DELETE'
+                    });
+                    loadTrainings();
+                } catch (error) {
+                    console.error('删除培训失败:', error);
+                }
+            }
+        }
+        
+        // 页面加载时初始化
+        window.onload = loadTrainings;
+    </script>
+</body>
+</html>
